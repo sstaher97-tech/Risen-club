@@ -93,4 +93,4 @@ create policy "admins delete registrations" on public.registrations for delete t
 create policy "admins see admin list" on public.admins for select to authenticated using (public.is_admin());
 
 -- Add the club office emails here (lowercase):
--- insert into public.admins (email) values ('sstaher97@gmail.com');
+insert into public.admins (email) values ('sstaher97@gmail.com') on conflict do nothing;
