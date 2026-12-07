@@ -38,7 +38,7 @@ returns boolean language sql stable security definer set search_path = public as
   );
 $$;
 revoke all on function public.is_admin() from public;
-grant execute on function public.is_admin() to anon, authenticated;
+grant execute on function public.is_admin() to authenticated;
 
 -- Anti-spam: at most 3 submissions per contact per 10 min, 40 per table per minute
 create or replace function public.rate_limit()
@@ -66,6 +66,9 @@ $$;
 drop trigger if exists members_rate on public.members;
 create trigger members_rate before insert on public.members for each row execute function public.rate_limit();
 drop trigger if exists registrations_rate on public.registrations;
+create index if not exists members_contact_time on public.members (contact, created_at);
+create index if not exists registrations_contact_time on public.registrations (contact, created_at);
+revoke all on function public.rate_limit() from public, anon, authenticated;
 create trigger registrations_rate before insert on public.registrations for each row execute function public.rate_limit();
 
 alter table public.admins enable row level security;
@@ -76,7 +79,8 @@ alter table public.registrations enable row level security;
 revoke all on public.admins, public.members, public.registrations from anon, authenticated;
 grant insert (name, contact, level, interests, motivation) on public.members to anon, authenticated;
 grant insert (event_id, name, contact, level) on public.registrations to anon, authenticated;
-grant select, update (status), delete on public.members, public.registrations to authenticated;
+grant select, delete on public.members, public.registrations to authenticated;
+grant update (status) on public.members, public.registrations to authenticated;
 grant select on public.admins to authenticated;
 
 -- Policies
