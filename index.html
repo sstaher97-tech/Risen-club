@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نادي RISEN | البحث والابتكار في الوسط الرياضي — STAPS تيسمسيلت</title>
+<meta name="description" content="RISEN Scientific Club: نادي البحث والابتكار في الوسط الرياضي بمعهد علوم وتقنيات النشاطات البدنية والرياضية، جامعة تيسمسيلت. أنشطة، أيام دراسية، ورشات، ابتكارات، وانضمام للنادي.">
+<meta name="keywords" content="نادي RISEN, RISEN club, STAPS Tissemsilt, جامعة تيسمسيلت, نادي علمي, الابتكار الرياضي, الذكاء الاصطناعي في الرياضة">
+<link rel="canonical" href="https://risen-club.vercel.app/">
+<meta name="theme-color" content="#07070a">
+<link rel="icon" type="image/png" href="img/logo-sm.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RISEN Scientific Club">
+<meta property="og:title" content="نادي RISEN — البحث والابتكار في الوسط الرياضي">
+<meta property="og:description" content="أنشطة النادي، إنجازاته، والأنشطة القادمة. انضم إلى RISEN بمعهد STAPS تيسمسيلت.">
+<meta property="og:url" content="https://risen-club.vercel.app/">
+<meta property="og:image" content="https://risen-club.vercel.app/img/og.jpg">
+<meta property="og:locale" content="ar_DZ">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"RISEN Scientific Club","alternateName":"نادي البحث والابتكار في الوسط الرياضي","url":"https://risen-club.vercel.app/","logo":"https://risen-club.vercel.app/img/logo-sm.png","sameAs":["https://facebook.com/RISEN.CLUB"],"parentOrganization":{"@type":"CollegeOrUniversity","name":"جامعة تيسمسيلت — معهد علوم وتقنيات النشاطات البدنية والرياضية"}}</script>
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+<style>
+/* VOICE: young research club, confident, premium — night stadium energy
+   IDEA: liquid glass panels floating over molten gold light, like a stadium at night
+   PICTURE: real club photos stacked in floating glass frames over a moving gold/teal/indigo aurora
+   COLOUR+TYPE: black #07070a, gold #d4a72c lead, deep teal #22b8a6 + indigo #6d6bff support (vivid, not candy); Readex Pro + IBM Plex Sans Arabic
+   LAYOUT: reference structure — hero w/ logo+photos, spotlight, about, agenda, timeline, gallery, team, FAQ, join; nav as bottom glass dock */
+:root{color-scheme:dark;--bg:#07070a;--ink:#f4efe4;--mut:#b4ad9e;--gold:#d4a72c;--gold2:#f0cf6a;--amb:#ff9f1c;--teal:#22b8a6;--teal2:#5fe0cf;--ind:#6d6bff;--ind2:#a3a2ff;--glass:rgba(255,255,255,.065);--edge:rgba(255,255,255,.16)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Readex Pro",sans-serif;line-height:1.12;margin:0;text-wrap:balance;font-weight:700}
+h2{font-size:clamp(30px,4.4vw,46px)}h3{font-size:19px;font-weight:600}
+.band{position:relative;padding:clamp(56px,8vw,110px) max(5vw,16px)}.wrap{max-width:1240px;margin:auto;position:relative}
+.lead{color:var(--mut);max-width:62ch;margin:14px 0 0;font-size:17px}
+.gl{background:linear-gradient(135deg,rgba(255,255,255,.11),rgba(255,255,255,.03));border:1px solid var(--edge);border-radius:24px;backdrop-filter:blur(20px) saturate(170%);-webkit-backdrop-filter:blur(20px) saturate(170%);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),inset 0 -1px 0 rgba(255,255,255,.04),0 20px 50px rgba(0,0,0,.45);position:relative;overflow:hidden}
+.gl::before{content:"";position:absolute;inset:0;background:radial-gradient(400px circle at var(--mx,50%) var(--my,0%),rgba(255,230,160,.16),transparent 45%);pointer-events:none;transition:opacity .3s}
+.btn{display:inline-flex;align-items:center;gap:8px;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;border:0;background:linear-gradient(135deg,var(--gold2),var(--gold) 55%,#a87a12);color:#160f00;font:600 16px "IBM Plex Sans Arabic";cursor:pointer;text-decoration:none;box-shadow:0 8px 30px rgba(212,167,44,.35),inset 0 1px 0 rgba(255,255,255,.6);transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 40px rgba(212,167,44,.5),inset 0 1px 0 rgba(255,255,255,.6)}
+.btn.gh{background:var(--glass);color:var(--ink);border:1px solid var(--edge);box-shadow:inset 0 1px 0 rgba(255,255,255,.2);backdrop-filter:blur(14px)}
+:focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
+.note{font-size:13px;color:var(--mut)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--teal2);font-weight:600;font-size:15px}
+.eyebrow::before{content:"";width:22px;height:2px;background:linear-gradient(90deg,var(--teal),var(--ind))}
+body{padding-bottom:110px}
+.js .rv{opacity:0;transform:translateY(34px);filter:blur(6px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1),filter .9s}
+.js .rv.in{opacity:1;transform:none;filter:none}
+html{scroll-padding-top:30px;scroll-behavior:smooth;overflow-x:hidden}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv{opacity:1;transform:none;filter:none}}
+</style>
+</head>
+<body>
+
+<style>
+.sky{position:fixed;inset:0;z-index:-1;overflow:hidden;background:radial-gradient(ellipse at 50% 120%,#1b1406,#07070a 60%)}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;mix-blend-mode:screen;animation:drift 22s ease-in-out infinite alternate}
+.b1{width:48vmax;height:48vmax;background:radial-gradient(#d4a72c,transparent 65%);top:-18vmax;inset-inline-start:-10vmax}
+.b2{width:40vmax;height:40vmax;background:radial-gradient(#1a9e90,transparent 65%);top:28vh;inset-inline-end:-14vmax;animation-duration:28s;opacity:.42}
+.b3{width:36vmax;height:36vmax;background:radial-gradient(#4b48d8,transparent 65%);bottom:-14vmax;inset-inline-start:26vw;animation-duration:34s;opacity:.4}
+.b4{width:22vmax;height:22vmax;background:radial-gradient(#ff8a3d,transparent 65%);top:58vh;inset-inline-start:-6vmax;animation-duration:26s;opacity:.25}
+@keyframes drift{50%{transform:translate(8vw,6vh) scale(1.15)}100%{transform:translate(-6vw,10vh) scale(.9)}}
+.grain{position:absolute;inset:0;opacity:.05;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:3px 3px}
+</style>
+<div class="sky" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div><div class="grain"></div></div>
+
+<style>
+.dock{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:30;border-radius:999px;padding:7px;display:flex;align-items:center;gap:6px;width:max-content;max-width:calc(100vw - 20px);transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .4s}
+.dock.hide{transform:translate(-50%,140%);opacity:0}
+.dock .home{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.35);border:1px solid var(--edge)}
+.dock .home img{width:34px;height:auto}
+.links{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity}
+.links a{flex:none;color:#d6cfbf;text-decoration:none;padding:10px 14px;border-radius:999px;font-size:15px;transition:background .25s,color .25s;scroll-snap-align:start}
+.links a:hover{color:#fff}.links a.on{background:linear-gradient(135deg,rgba(34,184,166,.35),rgba(109,107,255,.3));color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+.dock .btn{min-height:46px;padding:0 18px;flex:none}
+@media(max-width:700px){.dock .btn{display:none}}
+.topbar{position:absolute;top:0;inset-inline:0;z-index:5;padding:18px max(5vw,16px);display:flex;justify-content:space-between;align-items:center}
+.topbar img{height:clamp(60px,9vw,84px);width:auto;filter:drop-shadow(0 6px 18px rgba(212,167,44,.35))}
+</style>
+<nav class="dock gl" id="dock" aria-label="التنقل">
+  <a class="home" href="#top" aria-label="الرئيسية"><img src="img/logo-sm.png" alt=""></a>
+  <div class="links" id="links">
+    <a href="#spot">النشاط القادم</a><a href="#about">من نحن</a><a href="#upcoming">الأجندة</a><a href="#done">إنجازاتنا</a><a href="#gallery">الصور</a><a href="#innov">ابتكاراتنا</a><a href="#team">الفريق</a><a href="#faq">أسئلة</a>
+  </div>
+  <a class="btn" href="#join">انضم الآن</a>
+</nav>
+
+<style>
+.hero{min-height:100svh;display:flex;align-items:center;padding-top:110px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:48px;align-items:center;width:100%}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;font-size:14px;background:var(--glass);border:1px solid var(--edge);backdrop-filter:blur(12px)}
+.badge i{width:8px;height:8px;border-radius:50%;background:var(--teal2);box-shadow:0 0 0 0 rgba(95,224,207,.7);animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 10px rgba(95,224,207,0)}100%{box-shadow:0 0 0 0 rgba(95,224,207,0)}}
+.hero h1{font-size:clamp(40px,6.6vw,78px);letter-spacing:-.01em}
+.shine{background:linear-gradient(100deg,#f0cf6a 10%,#fff6d8 30%,#5fe0cf 50%,#a3a2ff 65%,#f0cf6a 85%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 7s linear infinite}
+@keyframes sh{to{background-position:-250% 0}}
+.hero p{color:#cfc7b6;max-width:54ch;margin:20px 0 30px;font-size:18px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:38px;max-width:520px}
+.stat{padding:14px 16px;border-radius:18px}
+.stat b{display:block;font:700 30px "Readex Pro";color:var(--gold2)}.stat:nth-child(2) b{color:var(--teal2)}.stat:nth-child(3) b{color:var(--ind2)}.stat span{font-size:13px;color:var(--mut)}
+.pstack{position:relative;aspect-ratio:1/1.02;width:min(100%,560px);margin-inline:auto}
+.ph{position:absolute;border-radius:26px;overflow:hidden;padding:8px;animation:float 9s ease-in-out infinite}
+.ph img{display:block;width:100%;height:100%;object-fit:cover;border-radius:19px}
+.ph.main{inset:6% 8% 10% 4%;z-index:2}
+.ph.s1{width:42%;aspect-ratio:2/3;top:-2%;inset-inline-start:-4%;z-index:3;rotate:-6deg;animation-delay:-3s}
+.ph.s2{width:48%;aspect-ratio:3/2;bottom:-2%;inset-inline-end:-6%;z-index:3;rotate:5deg;animation-delay:-5s}
+.ring{position:absolute;inset:-4%;border-radius:50%;border:1px dashed rgba(95,224,207,.35);animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(1turn)}}
+@keyframes float{50%{transform:translateY(-12px)}}
+.chip{position:absolute;padding:10px 14px;border-radius:16px;font-size:14px;z-index:4;animation:float 7s ease-in-out infinite}
+.chip b{display:block;color:var(--teal2);font-family:Readex Pro}
+.c1{top:40%;inset-inline-end:-6%}.c2{bottom:20%;inset-inline-start:-6%;animation-delay:-3s}
+@media(max-width:860px){.hero{min-height:0;padding-top:120px}.hero .wrap{grid-template-columns:1fr}.pstack{width:min(84%,400px);margin-block:30px 10px}.ring{inset:2%}.c1{inset-inline-end:-2%}.c2{inset-inline-start:-2%}}
+</style>
+<header class="hero band" id="top">
+  <div class="topbar"><img src="img/logo.webp" alt="شعار نادي RISEN Scientific Club"><span class="badge">جامعة تيسمسيلت</span></div>
+  <div class="wrap">
+  <div>
+    <div class="badges rv"><span class="badge"><i></i>التسجيل مفتوح</span><span class="badge">STAPS تيسمسيلت</span><span class="badge">بحث · ابتكار · توعية</span></div>
+    <h1 class="rv">نادي البحث والابتكار<br><span class="shine">في الوسط الرياضي</span></h1>
+    <p class="rv">RISEN فضاء طلابي يحوّل أفكار طلبة STAPS إلى مشاريع ومنصات وأنشطة حقيقية، من المدرج إلى الملعب إلى الشاشة.</p>
+    <div class="cta rv"><a class="btn" href="#spot">اكتشف النشاط القادم ←</a><a class="btn gh" href="#gallery">صور من أنشطتنا</a></div>
+    <div class="stats rv" id="stats"></div>
+  </div>
+  <div class="pstack rv">
+    <div class="ring" aria-hidden="true"></div>
+    <div class="ph gl main"><img src="img/team5.jpg" alt="أعضاء نادي RISEN خلال الملتقى الوطني"></div>
+    <div class="ph gl s1"><img src="img/stand.jpg" alt="جناح النادي في الملتقى الوطني"></div>
+    <div class="ph gl s2"><img src="img/awareness.jpg" alt="أعضاء النادي أمام معرض التوعية"></div>
+    <div class="chip gl c1"><b>منظّمون</b>في الملتقى الوطني</div>
+    <div class="chip gl c2"><b>+3</b>ابتكارات رقمية</div>
+  </div>
+</div></header>
+
+
+<style>
+.mq{overflow:hidden;border-block:1px solid var(--edge);background:rgba(255,255,255,.03);backdrop-filter:blur(10px);padding:16px 0}
+.mq div{display:flex;gap:48px;width:max-content;animation:mq 30s linear infinite;font:600 20px "Readex Pro";color:#e6dcc4}
+.mq span::after{content:"✦";color:var(--gold);margin-inline-start:48px}
+@keyframes mq{to{transform:translateX(50%)}}
+</style>
+<div class="mq" aria-hidden="true"><div id="mq"></div></div>
+
+<style>
+.spot .gl{padding:clamp(24px,4vw,48px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:36px;align-items:center}
+.spot h2{margin:12px 0}
+.mods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:22px}
+.mod{padding:14px 16px;border-radius:16px;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.08)}
+.mod small{color:var(--teal2);font-weight:600}.mod b{display:block;font-weight:600}
+.cdbig{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;text-align:center}
+.cdbig div{padding:16px 4px;border-radius:18px;background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.1)}
+.cdbig b{display:block;font:700 clamp(26px,4vw,40px) "Readex Pro";color:var(--gold2);font-variant-numeric:tabular-nums}
+.cdbig small{font-size:13px;color:var(--mut)}
+.info{display:grid;gap:10px;margin:18px 0}
+.info div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:15px}
+.info span{color:var(--mut)}.info b{font-weight:600;text-align:end}
+@media(max-width:860px){.spot .gl{grid-template-columns:1fr}.mods{grid-template-columns:1fr}}
+</style>
+<section class="band spot" id="spot"><div class="wrap"><div class="gl rv" id="spotbox"></div></div></section>
+
+<style>
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:38px}
+.card{padding:28px;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.card:hover{transform:translateY(-6px)}
+.ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;margin-bottom:18px;background:linear-gradient(135deg,rgba(240,207,106,.35),rgba(212,167,44,.08));border:1px solid rgba(240,207,106,.35)}
+.card p{margin:10px 0 0;color:var(--mut)}
+@media(max-width:860px){.grid3{grid-template-columns:1fr}}
+</style>
+<section class="band" id="about"><div class="wrap">
+  <div class="eyebrow rv">من نحن</div>
+  <h2 class="rv" style="margin-top:10px">الرياضة علم قبل أن تكون ممارسة</h2>
+  <p class="lead rv">نعمل على ثلاثة محاور تربط طالب STAPS بالبحث والتكنولوجيا ومجتمعه.</p>
+  <div class="grid3">
+    <div class="gl card rv"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#f0cf6a" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></div><h3>البحث العلمي</h3><p>أيام دراسية وملتقيات حول الذكاء الاصطناعي في التدريب وتحليل الأداء والوقاية من الإصابات.</p></div>
+    <div class="gl card rv"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#f0cf6a" stroke-width="2"><path d="M9 18h6M10 21h4M12 3a6 6 0 00-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0012 3z"/></svg></div><h3>الابتكار والتكنولوجيا</h3><p>منصات رقمية وأجهزة ومشاريع يطوّرها الأعضاء لخدمة الرياضة والمجتمع الجامعي.</p></div>
+    <div class="gl card rv"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#f0cf6a" stroke-width="2"><path d="M3 11l18-7-7 18-2-8-9-3z"/></svg></div><h3>التوعية والإعلام</h3><p>حملات تحسيسية وفيديوهات ومحتوى على مواقع التواصل يصنعه الطلبة بأنفسهم.</p></div>
+  </div>
+</div></section>
+
+<style>
+.evs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:38px}
+.ev{padding:24px;display:flex;flex-direction:column;gap:10px;transition:transform .4s}
+.ev:hover{transform:translateY(-6px)}
+.ev .top{display:flex;justify-content:space-between;align-items:start;gap:10px}
+.dt{text-align:center;padding:8px 12px;border-radius:14px;background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.1);flex:none}
+.dt b{display:block;font:700 26px/1 "Readex Pro";color:var(--gold2)}.dt span{font-size:12px;color:var(--mut);white-space:nowrap}
+.tag{font-size:13px;padding:3px 12px;border-radius:999px;background:rgba(34,184,166,.16);color:var(--teal2);border:1px solid rgba(95,224,207,.3)}
+.ev:nth-child(2) .tag{background:rgba(109,107,255,.18);color:var(--ind2);border-color:rgba(163,162,255,.3)}
+.ev:nth-child(3) .tag{background:rgba(255,138,61,.15);color:#ffb27d;border-color:rgba(255,178,125,.3)}
+.ev p{margin:0;color:var(--mut);flex:1}
+.meta{display:flex;gap:6px 14px;flex-wrap:wrap;font-size:14px;color:#d6cfbf}
+.ev .btn{margin-top:6px;align-self:flex-start}
+@media(max-width:960px){.evs{grid-template-columns:1fr}}
+</style>
+<section class="band" id="upcoming"><div class="wrap">
+  <div class="eyebrow rv">الأجندة</div>
+  <h2 class="rv" style="margin-top:10px">الأنشطة القادمة</h2>
+  <p class="lead rv">سجّل مكانك مسبقاً، فالمقاعد محدودة في الورشات.</p>
+  <p class="note rv">التواريخ والتفاصيل نموذجية إلى أن يعلن عنها النادي رسمياً.</p>
+  <div class="evs" id="evs"></div>
+</div></section>
+
+<style>
+.tl{position:relative;margin-top:40px;padding-inline-start:34px}
+.tl::before{content:"";position:absolute;inset-block:8px;inset-inline-start:9px;width:2px;background:rgba(255,255,255,.1)}
+.tl .fill{position:absolute;top:8px;inset-inline-start:9px;width:2px;height:var(--p,0%);background:linear-gradient(var(--gold2),var(--teal),var(--ind));box-shadow:0 0 14px var(--teal)}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;margin-top:14px}
+.thumbs button{padding:0;border:1px solid var(--edge);border-radius:14px;overflow:hidden;aspect-ratio:4/3;cursor:zoom-in;background:#111}
+.thumbs img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}.thumbs button:hover img{transform:scale(1.08)}
+.it{margin-bottom:22px;padding:24px 26px;overflow:visible}
+.it::after{content:"";position:absolute;inset-inline-start:-33px;top:28px;width:18px;height:18px;border-radius:50%;background:var(--bg);border:3px solid var(--gold2);box-shadow:0 0 16px var(--gold)}
+.it ul{margin:12px 0 0;padding-inline-start:20px;color:#d6cfbf}.it li{margin-bottom:4px}
+.when{font-size:14px;color:var(--gold2);font-weight:600}
+</style>
+<section class="band" id="done"><div class="wrap">
+  <div class="eyebrow rv">إنجازاتنا</div>
+  <h2 class="rv" style="margin-top:10px">ما قمنا به</h2>
+  <p class="lead rv">محطات من نشاط النادي داخل المعهد وخارجه.</p>
+  <div class="tl" id="tl"><div class="fill" id="tlf"></div></div>
+</div></section>
+
+<style>
+.gal{columns:3 260px;column-gap:14px;margin-top:38px}
+.gi{break-inside:avoid;margin:0 0 14px;padding:7px;border-radius:22px;cursor:zoom-in;display:block;width:100%;text-align:start;color:inherit;font:inherit}
+.gi img{display:block;width:100%;height:auto;border-radius:16px;transition:transform .7s cubic-bezier(.2,.8,.2,1),filter .5s;filter:saturate(.95)}
+.gi:hover img{transform:scale(1.03);filter:saturate(1.15)}
+.gi .cap{display:block;padding:10px 8px 6px;font-size:14px;color:#d6cfbf}
+.gi .cap b{display:block;color:var(--teal2);font-size:12px;font-weight:600}
+#lb{width:min(1100px,96vw);background:rgba(10,10,12,.9)}
+#lb img{display:block;width:100%;max-height:78vh;object-fit:contain;border-radius:18px}
+.lbbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px}
+.lbbar button{background:var(--glass);border:1px solid var(--edge);border-radius:50%;color:#fff;width:44px;height:44px;font-size:20px;cursor:pointer;flex:none}
+.lbbar p{margin:0;flex:1;text-align:center;font-size:15px}
+</style>
+<section class="band" id="gallery"><div class="wrap">
+  <div class="eyebrow rv">من أنشطتنا</div>
+  <h2 class="rv" style="margin-top:10px">لحظات صنعناها معاً</h2>
+  <p class="lead rv">صور من مشاركة النادي في الملتقى الوطني بجامعة تيسمسيلت.</p>
+  <div class="gal" id="gal"></div>
+</div></section>
+<dialog id="lb" aria-label="عرض الصورة">
+  <div class="lbbar"><button type="button" id="lb-n" aria-label="الصورة التالية">›</button><p id="lb-c"></p><button type="button" id="lb-p" aria-label="الصورة السابقة">‹</button><button type="button" id="lb-x" aria-label="إغلاق">×</button></div>
+  <div style="padding:0 12px 12px"><img id="lb-i" alt=""></div>
+</dialog>
+
+<style>
+.inv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:38px}
+.inv .card{min-height:220px;display:flex;flex-direction:column;justify-content:flex-end;transform-style:preserve-3d}
+.inv .num{font:700 64px/1 "Readex Pro";color:transparent;-webkit-text-stroke:1px rgba(95,224,207,.55);margin-bottom:auto}
+.inv .card:nth-child(2) .num{-webkit-text-stroke-color:rgba(163,162,255,.6)}.inv .card:nth-child(3) .num{-webkit-text-stroke-color:rgba(240,207,106,.6)}
+@media(max-width:860px){.inv{grid-template-columns:1fr}}
+</style>
+<section class="band" id="innov"><div class="wrap">
+  <div class="eyebrow rv">#ابتكارات_النادي</div>
+  <h2 class="rv" style="margin-top:10px">منصات صنعها أعضاء RISEN</h2>
+  <div class="inv" id="inv"></div>
+</div></section>
+
+<style>
+.team{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:14px;margin-top:38px}
+.mem{text-align:center;padding:24px 12px;transition:transform .4s}
+.mem:hover{transform:translateY(-6px) scale(1.02)}
+.av{width:72px;height:72px;border-radius:50%;margin:0 auto 12px;display:grid;place-items:center;font:700 26px "Readex Pro";color:#1a1200;background:conic-gradient(from 200deg,#f0cf6a,#22b8a6,#6d6bff,#f0cf6a);box-shadow:0 0 0 4px rgba(255,255,255,.06),0 10px 30px rgba(212,167,44,.35)}
+.mem b{display:block}.mem span{font-size:14px;color:var(--mut)}
+</style>
+<section class="band" id="team"><div class="wrap">
+  <div class="eyebrow rv">الفريق</div>
+  <h2 class="rv" style="margin-top:10px">وجوه RISEN</h2>
+  <div class="team" id="teamg"></div>
+  <p class="note" style="margin-top:14px">المهام التفصيلية لكل عضو تُضاف لاحقاً.</p>
+</div></section>
+
+<style>
+.faq{display:grid;gap:12px;margin-top:34px;max-width:860px}
+.faq details{padding:0 24px;border-radius:20px}
+.faq summary{list-style:none;cursor:pointer;padding:20px 0;font:600 17px "Readex Pro";display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:44px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:26px;color:var(--teal2);transition:transform .35s;flex:none}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq p{margin:0 0 20px;color:var(--mut)}
+</style>
+<section class="band" id="faq"><div class="wrap">
+  <div class="eyebrow rv">أسئلة سريعة</div>
+  <h2 class="rv" style="margin-top:10px">كل ما تريد معرفته</h2>
+  <div class="faq" id="faql"></div>
+</div></section>
+
+<style>
+.join .wrap>.gl{padding:clamp(24px,4vw,52px);display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr);gap:40px}
+form{display:grid;gap:14px}
+label{display:grid;gap:6px;font-size:15px;font-weight:500}
+input,select,textarea{width:100%;min-height:48px;padding:10px 16px;border-radius:14px;border:1px solid var(--edge);background:rgba(0,0,0,.35);color:var(--ink);font:16px "IBM Plex Sans Arabic";transition:border-color .25s,box-shadow .25s}
+input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(212,167,44,.18);outline:0}
+select option{background:#151310}
+textarea{min-height:100px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{display:flex;align-items:center;gap:8px;border:1px solid var(--edge);border-radius:999px;padding:8px 14px;cursor:pointer;font-weight:400;background:rgba(255,255,255,.04);min-height:44px}
+.chips label:has(input:checked){background:rgba(240,207,106,.16);border-color:var(--gold)}
+.chips input{width:18px;min-height:18px;accent-color:#d4a72c}
+.msg{min-height:24px;font-size:15px;color:var(--gold2)}
+.perks{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:14px}
+.perks li{display:flex;gap:12px;color:#d6cfbf}.perks li::before{content:"";flex:none;width:10px;height:10px;margin-top:9px;border-radius:50%;background:var(--gold2);box-shadow:0 0 10px var(--gold)}
+@media(max-width:860px){.join .wrap>.gl{grid-template-columns:1fr}}
+</style>
+<section class="band join" id="join"><div class="wrap"><div class="gl rv">
+  <div>
+    <div class="eyebrow">العضوية</div>
+    <h2 style="margin-top:10px">مستعد لتكون جزءاً من RISEN؟</h2>
+    <p class="lead">العضوية مفتوحة لكل طلبة المعهد. املأ الاستمارة وسيتواصل معك مكتب النادي.</p>
+    <ul class="perks"><li>المشاركة في تنظيم الأيام الدراسية والورشات</li><li>العمل على مشاريع ابتكارية حقيقية مع فريق</li><li>شهادات مشاركة وخبرة في الإعلام والتنظيم</li></ul>
+  </div>
+  <form id="fjoin" novalidate>
+    <label>الاسم واللقب<input id="j-name" required autocomplete="name" maxlength="80"></label>
+    <label>المستوى الدراسي<select id="j-lvl"><option>ليسانس 1</option><option>ليسانس 2</option><option>ليسانس 3</option><option>ماستر 1</option><option>ماستر 2</option><option>دكتوراه</option></select></label>
+    <label>الهاتف أو البريد الإلكتروني<input id="j-contact" required maxlength="100" inputmode="email"></label>
+    <div><div style="font-weight:500;margin-bottom:8px">المجالات التي تهمك</div><div class="chips" id="j-int"></div></div>
+    <label>لماذا تريد الانضمام؟<textarea id="j-why" maxlength="1000"></textarea></label>
+    <label class="hp" aria-hidden="true">اترك هذا الحقل فارغاً<input id="j-web" tabindex="-1" autocomplete="off"></label>
+    <label class="consent"><input type="checkbox" id="j-ok">أوافق على أن يستعمل النادي بياناتي للتواصل معي فقط، وفق <a href="privacy.html">سياسة الخصوصية</a>.</label>
+    <button class="btn" type="submit">أرسل طلب الانضمام</button>
+    <div class="msg" id="j-msg" role="status"></div>
+  </form>
+</div></div></section>
+
+<style>
+dialog{border:1px solid var(--edge);border-radius:26px;padding:0;width:min(520px,94vw);background:rgba(20,18,14,.82);backdrop-filter:blur(24px);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.6)}
+dialog[open]{animation:pop .4s cubic-bezier(.2,.9,.2,1.2)}
+@keyframes pop{from{opacity:0;transform:scale(.92) translateY(20px)}}
+dialog::backdrop{background:rgba(0,0,0,.55);backdrop-filter:blur(6px)}
+.dh{padding:22px 24px;border-bottom:1px solid var(--edge);display:flex;justify-content:space-between;gap:12px;align-items:start}
+.dh button{background:var(--glass);border:1px solid var(--edge);border-radius:50%;color:inherit;font-size:22px;cursor:pointer;width:44px;height:44px;flex:none}
+#freg{padding:22px 24px}
+.hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
+.consent{display:flex!important;grid-template-columns:none;align-items:flex-start;gap:10px;font-weight:400;font-size:14px;color:var(--mut)}.consent input{width:20px;min-height:20px;margin-top:4px;accent-color:#d4a72c;flex:none}.consent a{color:var(--teal2)}
+.scroll{overflow-x:auto}
+footer{border-top:1px solid var(--edge);background:rgba(0,0,0,.4);backdrop-filter:blur(10px)}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center;color:var(--mut)}
+footer a{color:var(--gold2)}
+@media(max-width:600px){table{font-size:13px}.stack thead,.stack tr:first-child{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mut)}}
+</style>
+<dialog id="dlg">
+  <div class="dh"><div><div class="note">التسجيل في</div><h3 id="d-title"></h3></div><button type="button" id="d-x" aria-label="إغلاق">×</button></div>
+  <form id="freg" novalidate>
+    <label>الاسم واللقب<input id="r-name" required autocomplete="name" maxlength="80"></label>
+    <label>الهاتف أو البريد الإلكتروني<input id="r-contact" required maxlength="100" inputmode="email"></label>
+    <label>المستوى الدراسي<input id="r-lvl" placeholder="مثال: ليسانس 3" maxlength="30"></label>
+    <label class="hp" aria-hidden="true">اترك هذا الحقل فارغاً<input id="r-web" tabindex="-1" autocomplete="off"></label>
+    <label class="consent"><input type="checkbox" id="r-ok">أوافق على <a href="privacy.html">سياسة الخصوصية</a>.</label>
+    <button class="btn" type="submit">تأكيد التسجيل</button>
+    <div class="msg" id="r-msg" role="status"></div>
+  </form>
+</dialog>
+
+
+
+<footer class="band" style="padding-block:36px"><div class="wrap">
+  <div style="display:flex;gap:14px;align-items:center"><img src="img/logo-sm.png" alt="" style="height:54px;width:auto"><div><b style="color:var(--ink);font-family:Readex Pro">RISEN Scientific Club</b><div>معهد STAPS — جامعة تيسمسيلت</div></div></div>
+  <div>تابعونا على فيسبوك: <a href="https://facebook.com/RISEN.CLUB">facebook.com/RISEN.CLUB</a> · <a href="privacy.html">سياسة الخصوصية</a></div>
+</div></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
+<script>
+{
+const EVENTS=[
+ {id:"ai-day",type:"يوم دراسي",title:"الذكاء الاصطناعي والابتكار في الرياضة",desc:"مداخلات أساتذة وطلبة حول الذكاء الاصطناعي في التدريب وتحليل الأداء والوقاية من الإصابات، مع عرض مشاريع الطلبة.",date:"2027-01-14T09:00",end:"15:00",place:"قاعة المحاضرات — معهد STAPS",seats:120,
+  mods:[["المحور 1","الذكاء الاصطناعي في التدريب"],["المحور 2","تحليل الأداء بالفيديو والبيانات"],["المحور 3","الوقاية من الإصابات"],["المحور 4","معرض مشاريع الطلبة"]]},
+ {id:"open-day",type:"أبواب مفتوحة",title:"اليوم المفتوح لنادي RISEN",desc:"تعرّف على النادي وأعضائه ومشاريعه، وجرّب منصاته وابتكاراته، وسجّل عضويتك في عين المكان.",date:"2027-01-28T10:00",place:"بهو المعهد",seats:0},
+ {id:"motion-lab",type:"ورشة تطبيقية",title:"AI Motion Lab: تحليل الحركة بالهاتف",desc:"ورشة يوم كامل لتصوير الحركة الرياضية وتحليلها ببرامج الفيديو والذكاء الاصطناعي، وبناء برنامج تدريبي بمساعدة المساعدات الذكية.",date:"2027-02-11T09:00",place:"قاعة الإعلام الآلي",seats:30}
+];
+const PH={team5:"أعضاء النادي في الملتقى الوطني",forum4a:"فريق التنظيم في ساحة الجامعة",forum4b:"أعضاء RISEN بشارات المنظمين",stand:"جناح النادي: ابتكارات وتتويجات الأعضاء",skeleton:"عرض سترة RevoFit في جناح النادي",awareness:"أعضاء النادي أمام معرض التوعية",hall:"حضور جلسات الملتقى في المدرج",duo:"أعضاء النادي في قاعة المحاضرات"};
+const PHK=Object.keys(PH);
+const DONE=[
+ {when:"ديسمبر 2026",title:"الملتقى الوطني: الممارسة الرياضية كآلية وقاية للحد من الآفات الاجتماعية",items:["مشاركة أعضاء النادي في تنظيم الملتقى بجامعة تيسمسيلت","جناح خاص بالنادي لعرض ابتكارات الأعضاء ومنها RevoFit","معرض توعوي حول مخاطر الآفات الاجتماعية"],photos:["forum4a","stand","skeleton","hall"]},
+ {when:"ديسمبر 2026",title:"الحملة الوطنية للتحسيس من آفة المخدرات والمؤثرات العقلية",items:["ورشة تفاعلية بالمعهد: جدارية «لا» العملاقة من رسائل الزوار المجهولة","منصة رقمية «جدار لا الحي» لاستقبال الرسائل المجهولة وعرضها على شاشة مباشرة","فيديو توعوي من تقديم أعضاء النادي: نعم للرياضة والحياة","روبورتاج لليوم التحسيسي بحضور مدير الجامعة ومدير المعهد وضيوف"]},
+ {when:"نوفمبر 2026",title:"منصة الذاكرة الوطنية",items:["منصة رقمية عن ثورة التحرير حسب الولايات، انطلاقاً من تيسمسيلت، بمناسبة عيد الفاتح من نوفمبر"]}
+];
+const INNOV=[["منصة أمل","منصة رقمية لدعم المتعافين من الإدمان ومرافقتهم، نُشرت ضمن #ابتكارات_النادي."],["جدار لا الحي","جدار رقمي تفاعلي: رسائل مجهولة عبر رمز QR، مع إشراف وعرض مباشر خلال الحملات."],["منصة الذاكرة الوطنية","خريطة تفاعلية للجزائر تعرض محطات الثورة التحريرية ولاية بولاية."]];
+const TEAM=[["سعد السعود طاهر","إخراج وتركيب، تطوير المنصات"],["إيمان","عضو في النادي"],["صلاح","عضو في النادي"],["بن صحراوي يونس","عضو في النادي"],["بوخاري يونس","عضو في النادي"],["وداد","عضو في النادي"],["شيماء","عضو في النادي"],["عبد الرحمن زواتنية","تصوير"],["عزيز حاجب","صوت"]];
+const FAQ=[["من يمكنه الانضمام إلى النادي؟","كل طلبة معهد STAPS بتيسمسيلت، من ليسانس 1 إلى الدكتوراه."],["هل أحتاج خبرة في البرمجة أو البحث؟","لا. النادي يستقبل المبتدئين ويكوّنهم عبر الورشات والعمل في فرق."],["هل الأنشطة مجانية؟","نعم، أنشطة النادي مفتوحة لطلبة المعهد دون مقابل."],["هل التسجيل يضمن لي مقعداً في الورشة؟","المقاعد محدودة، ويتلقى المقبولون تأكيداً من النادي قبل الموعد."],["هل أحتاج حاسوباً للورشات التطبيقية؟","يُستحسن إحضار حاسوب أو هاتف ذكي، وسيُذكر ذلك في تفاصيل كل ورشة."],["كيف أتواصل مع النادي؟","عبر صفحة النادي على فيسبوك: facebook.com/RISEN.CLUB"]];
+const INTS=["البحث العلمي","التكنولوجيا والبرمجة","الإعلام والتصوير","التنظيم والتنشيط","التوعية الصحية"];
+const MON=["جانفي","فيفري","مارس","أفريل","ماي","جوان","جويلية","أوت","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+const hm=d=>String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0");
+
+$("stats").innerHTML=[[DONE.length,"محطات منجزة"],[INNOV.length,"ابتكارات"],[PHK.length,"صور من الميدان"]].map(([n,l])=>`<div class="stat gl"><b data-n="${n}">0</b><span>${l}</span></div>`).join("");
+const words=["بحث علمي","ابتكار رياضي","ذكاء اصطناعي","توعية","تحليل الأداء","منصات رقمية","STAPS تيسمسيلت"];
+$("mq").innerHTML=[...words,...words].map(w=>`<span>${w}</span>`).join("");
+
+const now=new Date();const nx=EVENTS.find(e=>e.seats&&new Date(e.date)>now)||EVENTS[0];const nd=new Date(nx.date);
+$("spotbox").innerHTML=`<div><div class="eyebrow">النشاط القادم</div><h2>${esc(nx.title)}</h2><p class="lead">${esc(nx.desc)}</p>
+ <div class="mods">${(nx.mods||[]).map(([a,b])=>`<div class="mod"><small>${esc(a)}</small><b>${esc(b)}</b></div>`).join("")}</div>
+ <p class="note">التاريخ والبرنامج نموذجيان.</p></div>
+ <div><div class="cdbig" id="cdb"></div>
+ <div class="info"><div><span>التاريخ</span><b>${nd.getDate()} ${MON[nd.getMonth()]} ${nd.getFullYear()}</b></div><div><span>التوقيت</span><b>${hm(nd)}${nx.end?" – "+nx.end:""}</b></div><div><span>المكان</span><b>${esc(nx.place)}</b></div><div><span>المقاعد</span><b>${nx.seats} مقعداً</b></div><div><span>التنظيم</span><b>نادي RISEN</b></div></div>
+ <button class="btn" data-ev="${nx.id}" style="width:100%">احجز مقعدك الآن</button></div>`;
+
+$("evs").innerHTML=EVENTS.map(e=>{const d=new Date(e.date);return `<article class="gl ev rv">
+ <div class="top"><span class="tag">${esc(e.type)}</span><div class="dt"><b>${d.getDate()}</b><span>${MON[d.getMonth()]} ${d.getFullYear()}</span></div></div>
+ <h3>${esc(e.title)}</h3><p>${esc(e.desc)}</p>
+ <div class="meta"><span>${esc(e.place)}</span><span>${hm(d)}</span><span>${e.seats?e.seats+" مقعداً":"دخول حر"}</span></div>
+ ${e.seats?`<button class="btn" data-ev="${e.id}">سجّل الآن</button>`:`<span class="note">لا يتطلب تسجيلاً</span>`}</article>`}).join("");
+
+$("tl").insertAdjacentHTML("beforeend",DONE.map(x=>`<div class="gl it rv"><div class="when">${esc(x.when)}</div><h3>${esc(x.title)}</h3><ul>${x.items.map(i=>`<li>${esc(i)}</li>`).join("")}</ul>${x.photos?`<div class="thumbs">${x.photos.map(p=>`<button type="button" data-ph="${p}" aria-label="${esc(PH[p])}"><img src="img/${p}.jpg" alt="" loading="lazy"></button>`).join("")}</div>`:""}</div>`).join(""));
+$("gal").innerHTML=PHK.map(p=>`<button type="button" class="gi gl rv" data-ph="${p}"><img src="img/${p}.jpg" alt="${esc(PH[p])}" loading="lazy"><span class="cap"><b>الملتقى الوطني — ديسمبر 2026</b>${esc(PH[p])}</span></button>`).join("");
+const lb=$("lb");let li=0;
+const show=i=>{li=(i+PHK.length)%PHK.length;const k=PHK[li];$("lb-i").src="img/"+k+".jpg";$("lb-i").alt=PH[k];$("lb-c").textContent=PH[k]};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-ph]");if(!b)return;show(PHK.indexOf(b.dataset.ph));try{lb.showModal()}catch(_){lb.setAttribute("open","")}});
+$("lb-n").addEventListener("click",()=>show(li+1));$("lb-p").addEventListener("click",()=>show(li-1));$("lb-x").addEventListener("click",()=>lb.close());
+lb.addEventListener("keydown",e=>{if(e.key==="ArrowLeft")show(li+1);if(e.key==="ArrowRight")show(li-1)});
+lb.addEventListener("click",e=>{if(e.target===lb)lb.close()});
+$("inv").innerHTML=INNOV.map(([t,d],i)=>`<div class="gl card rv tilt"><div class="num">0${i+1}</div><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join("");
+$("teamg").innerHTML=TEAM.map(([n,r])=>`<div class="gl mem rv"><div class="av">${esc(n.trim()[0])}</div><b>${esc(n)}</b><span>${esc(r)}</span></div>`).join("");
+$("faql").innerHTML=FAQ.map(([q,a])=>`<details class="gl rv"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("");
+$("j-int").innerHTML=INTS.map((t,i)=>`<label><input type="checkbox" value="${esc(t)}">${esc(t)}</label>`).join("");
+
+const tick=()=>{const s=Math.max(0,(nd-Date.now())/1000);$("cdb").innerHTML=[[Math.floor(s/86400),"يوم"],[Math.floor(s%86400/3600),"ساعة"],[Math.floor(s%3600/60),"دقيقة"],[Math.floor(s%60),"ثانية"]].map(([v,l])=>`<div><b>${String(v).padStart(2,"0")}</b><small>${l}</small></div>`).join("")};
+tick();setInterval(tick,1000);
+
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const count=el=>{const n=+el.dataset.n;if(reduce){el.textContent=n;return}let t0=null;const f=t=>{t0??=t;const p=Math.min(1,(t-t0)/1400);el.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add("in");e.target.querySelectorAll?.("[data-n]").forEach(count);io.unobserve(e.target)}},{threshold:.12,rootMargin:"0px 0px -40px 0px"});
+document.querySelectorAll(".rv").forEach((el,i)=>{el.style.transitionDelay=(i%4)*90+"ms";io.observe(el)});
+setTimeout(()=>document.querySelectorAll(".rv").forEach(el=>el.classList.add("in")),4000);
+
+const onScroll=()=>{const tl=$("tl"),r=tl.getBoundingClientRect();const p=Math.min(1,Math.max(0,(innerHeight*.7-r.top)/r.height));$("tlf").style.setProperty("--p",p*100+"%");
+ let cur="";for(const a of document.querySelectorAll("#links a")){const s=document.querySelector(a.getAttribute("href"));if(s&&s.getBoundingClientRect().top<innerHeight*.4)cur=a}
+ document.querySelectorAll("#links a").forEach(a=>a.classList.toggle("on",a===cur))};
+addEventListener("scroll",onScroll,{passive:true});onScroll();
+const dock=$("dock");let lastY=scrollY;
+addEventListener("scroll",()=>{const y=scrollY,d=y-lastY;if(Math.abs(d)>8){dock.classList.toggle("hide",d>0&&y>400);lastY=y}},{passive:true});
+
+if(!reduce&&matchMedia("(hover:hover)").matches){
+ document.addEventListener("pointermove",e=>{const g=e.target.closest?.(".gl");if(!g)return;const r=g.getBoundingClientRect();g.style.setProperty("--mx",(e.clientX-r.left)+"px");g.style.setProperty("--my",(e.clientY-r.top)+"px");
+  if(g.classList.contains("tilt")){const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;g.style.transform=`perspective(800px) rotateY(${x*10}deg) rotateX(${-y*10}deg) translateY(-6px)`}});
+ document.addEventListener("pointerout",e=>{const g=e.target.closest?.(".tilt");if(g&&!g.contains(e.relatedTarget))g.style.transform=""});
+ const blobs=document.querySelectorAll(".blob");addEventListener("pointermove",e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;blobs.forEach((b,i)=>b.style.translate=`${x*(i+1)*30}px ${y*(i+1)*30}px`)},{passive:true});
+}
+
+const C=window.RISEN_CONFIG||{};
+let sb=null;try{if(window.supabase&&C.url&&C.key&&!C.url.includes("YOUR_"))sb=window.supabase.createClient(C.url,C.key,{auth:{persistSession:false}})}catch(_){sb=null}
+const OFF="التسجيل غير متاح حالياً. راسلنا على صفحة فيسبوك facebook.com/RISEN.CLUB";
+const okContact=v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)||/^\+?[0-9\s]{9,15}$/.test(v);
+const ERR=e=>{const m=String(e&&e.message||"");if(e&&e.code==="23505")return "أنت مسجّل مسبقاً في هذا النشاط.";if(m.includes("rate"))return "أرسلت طلبات كثيرة، حاول بعد قليل.";return "تعذّر الإرسال، حاول مجدداً أو راسلنا على فيسبوك."};
+let busy=false;
+
+const dlg=$("dlg");let cur=null;
+document.addEventListener("click",e=>{const b=e.target.closest("[data-ev]");if(!b)return;cur=EVENTS.find(x=>x.id===b.dataset.ev);$("d-title").textContent=cur.title;$("r-msg").textContent="";try{dlg.showModal()}catch(_){dlg.setAttribute("open","")}});
+$("d-x").addEventListener("click",()=>dlg.close());
+
+$("freg").addEventListener("submit",async e=>{e.preventDefault();if(busy)return;const m=$("r-msg");const name=$("r-name").value.trim(),contact=$("r-contact").value.trim();
+ if($("r-web").value){m.textContent="تم تسجيلك بنجاح.";return}
+ if(name.length<2||!contact){m.textContent="الرجاء إدخال الاسم ووسيلة التواصل.";return}
+ if(!okContact(contact)){m.textContent="أدخل رقم هاتف أو بريداً إلكترونياً صحيحاً.";return}
+ if(!$("r-ok").checked){m.textContent="الرجاء الموافقة على سياسة الخصوصية.";return}
+ if(!sb){m.textContent=OFF;return}
+ busy=true;m.textContent="جارٍ الحفظ…";
+ const {error}=await sb.from("registrations").insert({event_id:cur.id,name,contact,level:$("r-lvl").value.trim()||null});
+ busy=false;m.textContent=error?ERR(error):"تم تسجيلك بنجاح. سيصلك تأكيد من النادي قبل الموعد.";
+ if(!error)$("freg").reset()});
+
+$("fjoin").addEventListener("submit",async e=>{e.preventDefault();if(busy)return;const m=$("j-msg");const name=$("j-name").value.trim(),contact=$("j-contact").value.trim();
+ if($("j-web").value){m.textContent="وصل طلبك.";return}
+ if(name.length<2||!contact){m.textContent="الرجاء إدخال الاسم ووسيلة التواصل.";return}
+ if(!okContact(contact)){m.textContent="أدخل رقم هاتف أو بريداً إلكترونياً صحيحاً.";return}
+ if(!$("j-ok").checked){m.textContent="الرجاء الموافقة على سياسة الخصوصية.";return}
+ if(!sb){m.textContent=OFF;return}
+ busy=true;m.textContent="جارٍ الإرسال…";
+ const interests=[...document.querySelectorAll("#j-int input:checked")].map(i=>i.value);
+ const {error}=await sb.from("members").insert({name,contact,level:$("j-lvl").value,interests,motivation:$("j-why").value.trim()||null});
+ busy=false;m.textContent=error?ERR(error):"وصل طلبك. مرحباً بك في عائلة RISEN!";
+ if(!error)$("fjoin").reset()});
+}
+</script>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</body>
+</html>

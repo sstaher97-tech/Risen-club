@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>لوحة إدارة RISEN</title>
+<link rel="icon" type="image/png" href="img/logo-sm.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+<style>
+/* Admin: same liquid-glass night palette as the public site, quieter, built for tables */
+:root{color-scheme:dark;--bg:#07070a;--ink:#f4efe4;--mut:#b4ad9e;--gold:#d4a72c;--gold2:#f0cf6a;--teal:#22b8a6;--teal2:#5fe0cf;--ind2:#a3a2ff;--edge:rgba(255,255,255,.14);--glass:rgba(255,255,255,.06)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 20% -10%,rgba(212,167,44,.25),transparent 50%),radial-gradient(ellipse at 100% 100%,rgba(34,184,166,.18),transparent 50%),var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",system-ui,sans-serif}
+h1,h2{font-family:"Readex Pro",sans-serif;margin:0;line-height:1.2}
+.gl{background:linear-gradient(135deg,rgba(255,255,255,.09),rgba(255,255,255,.03));border:1px solid var(--edge);border-radius:22px;backdrop-filter:blur(18px);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 20px 50px rgba(0,0,0,.4)}
+.wrap{max-width:1240px;margin:auto;padding:24px max(4vw,14px) 60px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:999px;border:0;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#160f00;font:600 15px "IBM Plex Sans Arabic";cursor:pointer}
+.btn.gh{background:var(--glass);color:var(--ink);border:1px solid var(--edge)}
+.btn.sm{min-height:36px;padding:0 12px;font-size:14px}
+input,select{min-height:46px;padding:8px 14px;border-radius:12px;border:1px solid var(--edge);background:rgba(0,0,0,.35);color:var(--ink);font:16px "IBM Plex Sans Arabic";width:100%}
+select option{background:#151310}
+:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.top img{height:56px}
+.login{max-width:420px;margin:12vh auto 0;padding:30px;display:grid;gap:14px;text-align:center}
+.login img{height:90px;margin:auto}
+.msg{min-height:22px;color:var(--gold2);font-size:15px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.kpi{padding:16px 18px}.kpi b{display:block;font:700 30px "Readex Pro";color:var(--gold2)}.kpi:nth-child(2) b{color:var(--teal2)}.kpi:nth-child(3) b{color:var(--ind2)}.kpi span{font-size:13px;color:var(--mut)}
+.tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.tabs button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--edge);background:var(--glass);color:var(--ink);font:500 15px "IBM Plex Sans Arabic";cursor:pointer}
+.tabs button.on{background:linear-gradient(135deg,rgba(34,184,166,.4),rgba(109,107,255,.35))}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:14px;margin-bottom:12px}
+.tools input,.tools select{width:auto;flex:1 1 180px}
+.panel{padding:6px 14px 14px;overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:11px 8px;border-bottom:1px solid var(--edge);text-align:start;vertical-align:top}
+th{color:var(--mut);font-weight:500;font-size:13px;white-space:nowrap}
+td.n{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--mut);font-size:14px}
+.st{min-height:36px;padding:4px 10px;width:auto;font-size:14px}
+.empty{padding:30px;text-align:center;color:var(--mut)}
+.hide{display:none!important}
+@media(max-width:700px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+ thead{display:none}tr{display:grid;padding:10px 0;border-bottom:1px solid var(--edge)}td{border:0;padding:3px 0;display:flow-root;padding-inline-start:7.5em}td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mut);font-size:13px}}
+</style>
+</head>
+<body>
+
+<section id="login" class="gl login">
+  <img src="img/logo.webp" alt="شعار نادي RISEN">
+  <h1 style="font-size:24px">لوحة إدارة النادي</h1>
+  <p style="margin:0;color:var(--mut);font-size:14px">الدخول مخصص لمكتب النادي فقط.</p>
+  <form id="flogin" style="display:grid;gap:12px">
+    <input id="em" type="email" placeholder="البريد الإلكتروني" autocomplete="username" required>
+    <input id="pw" type="password" placeholder="كلمة السر" autocomplete="current-password" required>
+    <button class="btn" type="submit">دخول</button>
+  </form>
+  <div class="msg" id="lmsg" role="status"></div>
+</section>
+
+<main id="app" class="wrap hide">
+  <div class="top">
+    <div style="display:flex;align-items:center;gap:14px"><img src="img/logo-sm.png" alt=""><div><h1 style="font-size:24px">لوحة الإدارة</h1><div style="color:var(--mut);font-size:14px" id="who"></div></div></div>
+    <div style="display:flex;gap:8px"><a class="btn gh" href="./">الموقع</a><button class="btn gh" id="out">خروج</button></div>
+  </div>
+  <div class="kpis" id="kpis"></div>
+  <div class="tabs"><button class="on" data-t="registrations">التسجيلات في الأنشطة</button><button data-t="members">طلبات الانضمام</button></div>
+  <div class="gl tools">
+    <input id="q" placeholder="بحث بالاسم أو التواصل">
+    <select id="fev"></select>
+    <select id="fst"></select>
+    <button class="btn sm" id="csv">تصدير CSV</button>
+    <button class="btn gh sm" id="rf">تحديث</button>
+  </div>
+  <div class="gl panel"><table><thead id="th"></thead><tbody id="tb"></tbody></table><div class="empty hide" id="empty">لا توجد بيانات.</div></div>
+  <div class="msg" id="amsg" role="status" style="margin-top:10px"></div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const C=window.RISEN_CONFIG||{};
+const EV={"ai-day":"اليوم الدراسي: الذكاء الاصطناعي","open-day":"اليوم المفتوح","motion-lab":"AI Motion Lab"};
+const ST={registrations:{pending:"قيد الانتظار",confirmed:"مؤكد",cancelled:"ملغى"},members:{new:"جديد",accepted:"مقبول",rejected:"مرفوض"}};
+let sb=null,tab="registrations",data={registrations:[],members:[]};
+if(!window.supabase||!C.url||C.url.includes("YOUR_")){$("lmsg").textContent="لم تُضبط إعدادات قاعدة البيانات بعد (config.js).";}
+else sb=window.supabase.createClient(C.url,C.key);
+
+const fmt=t=>new Date(t).toLocaleString("ar-DZ",{dateStyle:"medium",timeStyle:"short"});
+
+async function enter(){
+ const {data:{session}}=await sb.auth.getSession();if(!session)return;
+ const {data:ok,error}=await sb.rpc("is_admin");
+ if(error||!ok){$("lmsg").textContent="هذا الحساب ليس من مسيّري النادي.";await sb.auth.signOut();return}
+ $("who").textContent=session.user.email;$("login").classList.add("hide");$("app").classList.remove("hide");load()}
+
+$("flogin").addEventListener("submit",async e=>{e.preventDefault();if(!sb)return;$("lmsg").textContent="جارٍ الدخول…";
+ const {error}=await sb.auth.signInWithPassword({email:$("em").value.trim(),password:$("pw").value});
+ if(error){$("lmsg").textContent="البريد أو كلمة السر غير صحيحة.";return}$("lmsg").textContent="";enter()});
+$("out").addEventListener("click",async()=>{await sb.auth.signOut();location.reload()});
+
+async function load(){$("amsg").textContent="جارٍ التحميل…";
+ const [r,m]=await Promise.all([sb.from("registrations").select("*").order("created_at",{ascending:false}),sb.from("members").select("*").order("created_at",{ascending:false})]);
+ if(r.error||m.error){$("amsg").textContent="تعذّر تحميل البيانات.";return}
+ data.registrations=r.data;data.members=m.data;$("amsg").textContent="";filters();render()}
+
+function filters(){const evs=[...new Set(data.registrations.map(x=>x.event_id))];
+ $("fev").innerHTML=`<option value="">كل الأنشطة</option>`+evs.map(e=>`<option value="${esc(e)}">${esc(EV[e]||e)}</option>`).join("");
+ $("fev").classList.toggle("hide",tab!=="registrations");
+ $("fst").innerHTML=`<option value="">كل الحالات</option>`+Object.entries(ST[tab]).map(([k,v])=>`<option value="${k}">${v}</option>`).join("")}
+
+function rows(){const q=$("q").value.trim().toLowerCase(),ev=$("fev").value,st=$("fst").value;
+ return data[tab].filter(x=>(!q||(x.name+" "+x.contact).toLowerCase().includes(q))&&(!ev||tab!=="registrations"||x.event_id===ev)&&(!st||x.status===st))}
+
+function render(){
+ const R=data.registrations,M=data.members;
+ $("kpis").innerHTML=[[R.length,"تسجيل في الأنشطة"],[M.length,"طلب انضمام"],[R.filter(x=>x.status==="confirmed").length,"تسجيل مؤكد"],[M.filter(x=>x.status==="new").length,"طلب جديد للمراجعة"]].map(([n,l])=>`<div class="gl kpi"><b>${n}</b><span>${l}</span></div>`).join("");
+ const cols=tab==="registrations"?[["name","الاسم"],["contact","التواصل"],["level","المستوى"],["event_id","النشاط"],["created_at","التاريخ"],["status","الحالة"]]:[["name","الاسم"],["contact","التواصل"],["level","المستوى"],["interests","الاهتمامات"],["motivation","الدافع"],["created_at","التاريخ"],["status","الحالة"]];
+ $("th").innerHTML="<tr>"+cols.map(c=>`<th>${c[1]}</th>`).join("")+"<th></th></tr>";
+ const list=rows();$("empty").classList.toggle("hide",list.length>0);
+ $("tb").innerHTML=list.map(x=>"<tr>"+cols.map(([k,l])=>{
+  let v=x[k];if(k==="created_at")return `<td class="n" data-l="${l}">${esc(fmt(v))}</td>`;
+  if(k==="event_id")v=EV[v]||v;if(k==="interests")v=(v||[]).join("، ");
+  if(k==="status")return `<td data-l="${l}"><select class="st" data-id="${esc(x.id)}">${Object.entries(ST[tab]).map(([s,t])=>`<option value="${s}"${s===v?" selected":""}>${t}</option>`).join("")}</select></td>`;
+  return `<td data-l="${l}">${esc(v)}</td>`}).join("")+`<td><button class="btn gh sm" data-del="${esc(x.id)}">حذف</button></td></tr>`).join("")}
+
+document.querySelector(".tabs").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(!b)return;tab=b.dataset.t;document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("on",x===b));filters();render()});
+["q","fev","fst"].forEach(id=>$(id).addEventListener("input",render));
+$("rf").addEventListener("click",load);
+$("tb").addEventListener("change",async e=>{const s=e.target.closest(".st");if(!s)return;const {error}=await sb.from(tab).update({status:s.value}).eq("id",s.dataset.id);
+ if(error){$("amsg").textContent="تعذّر تحديث الحالة.";return}const it=data[tab].find(x=>x.id===s.dataset.id);if(it)it.status=s.value;$("amsg").textContent="تم تحديث الحالة.";render()});
+let pend=null;
+$("tb").addEventListener("click",async e=>{const b=e.target.closest("[data-del]");if(!b)return;
+ if(pend!==b.dataset.del){pend=b.dataset.del;b.textContent="تأكيد الحذف؟";return}
+ const {error}=await sb.from(tab).delete().eq("id",pend);pend=null;
+ if(error){$("amsg").textContent="تعذّر الحذف.";return}data[tab]=data[tab].filter(x=>x.id!==b.dataset.del);$("amsg").textContent="تم الحذف.";render()});
+$("csv").addEventListener("click",()=>{const list=rows();if(!list.length)return;const keys=Object.keys(list[0]);
+ const q=v=>'"'+String(Array.isArray(v)?v.join(" | "):v??"").replace(/"/g,'""')+'"';
+ const csv="﻿"+keys.join(",")+"\n"+list.map(r=>keys.map(k=>q(r[k])).join(",")).join("\n");
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));a.download=`risen-${tab}-${new Date().toLocaleDateString("en-CA")}.csv`;a.click()});
+if(sb)enter();
+}
+</script>
+</body>
+</html>
