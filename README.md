@@ -12,9 +12,11 @@
 - `vercel.json` — رؤوس الحماية (HTTPS، CSP، منع التضمين).
 - `robots.txt`، `sitemap.xml`، `img/og.jpg` — للظهور في Google ومعاينة الروابط.
 
-## تعديل الأنشطة
-الأنشطة والإنجازات والفريق والصور معرّفة في أعلى السكربت داخل `index.html`
-(المصفوفات `EVENTS`، `DONE`، `INNOV`، `TEAM`، `PH`، `FAQ`).
+## إدارة المحتوى
+الأنشطة، الإنجازات، الصور، الفيديو والفريق تُدار من `admin.html` وتُحفظ في Supabase
+(الجداول `events`، `achievements`، `gallery`، `videos`، `team`، والصور في مخزن `media`).
+الموقع يقرأها مباشرة؛ وإن تعذّر الاتصال يعرض محتوى احتياطياً مكتوباً في `index.html` (`FALLBACK`).
+الابتكارات والأسئلة الشائعة ثابتة في `index.html` (`INNOV`، `FAQ`).
 
 ## إضافة مسيّر
 1. Supabase → Authentication → Users → Add user (بريد + كلمة سر).

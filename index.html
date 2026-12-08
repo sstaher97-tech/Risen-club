@@ -79,7 +79,7 @@ html{scroll-padding-top:30px;scroll-behavior:smooth;overflow-x:hidden}
 <nav class="dock gl" id="dock" aria-label="التنقل">
   <a class="home" href="#top" aria-label="الرئيسية"><img src="img/logo-sm.png" alt=""></a>
   <div class="links" id="links">
-    <a href="#spot">النشاط القادم</a><a href="#about">من نحن</a><a href="#upcoming">الأجندة</a><a href="#done">إنجازاتنا</a><a href="#gallery">الصور</a><a href="#innov">ابتكاراتنا</a><a href="#team">الفريق</a><a href="#faq">أسئلة</a>
+    <a href="#spot">النشاط القادم</a><a href="#about">من نحن</a><a href="#upcoming">الأجندة</a><a href="#done">إنجازاتنا</a><a href="#gallery">الصور</a><a href="#videos">فيديو</a><a href="#innov">ابتكاراتنا</a><a href="#team">الفريق</a><a href="#faq">أسئلة</a>
   </div>
   <a class="btn" href="#join">انضم الآن</a>
 </nav>
@@ -245,6 +245,24 @@ html{scroll-padding-top:30px;scroll-behavior:smooth;overflow-x:hidden}
 </dialog>
 
 <style>
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:22px;margin-top:38px;align-items:start}
+.vcard h3{margin-top:14px;font-size:18px}.vcard p{color:var(--mut);margin:6px 0 8px;font-size:15px}.vlink{color:var(--teal2);text-decoration:none;font-size:15px}
+.vbox.wide{aspect-ratio:16/9}
+.vbox{position:relative;aspect-ratio:9/16;border-radius:26px;overflow:hidden;padding:8px}
+.vbox .inner{position:relative;width:100%;height:100%;border-radius:19px;overflow:hidden;background:#000}
+.vbox img{width:100%;height:100%;object-fit:cover;filter:brightness(.75)}
+.vbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.play{position:absolute;inset:0;margin:auto;width:84px;height:84px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.14);backdrop-filter:blur(14px);cursor:pointer;display:grid;place-items:center;box-shadow:0 0 0 0 rgba(95,224,207,.5);animation:ping2 2.4s infinite}
+@keyframes ping2{70%{box-shadow:0 0 0 22px rgba(95,224,207,0)}100%{box-shadow:0 0 0 0 rgba(95,224,207,0)}}
+@media(max-width:600px){.vgrid{grid-template-columns:1fr}.vbox:not(.wide){width:min(100%,340px);margin-inline:auto}}
+</style>
+<section class="band" id="videos"><div class="wrap">
+  <div class="eyebrow rv">فيديو</div>
+  <h2 class="rv" style="margin-top:10px">شاهد RISEN في الميدان</h2>
+  <div class="vgrid" id="vgrid"></div>
+</div></section>
+
+<style>
 .inv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:38px}
 .inv .card{min-height:220px;display:flex;flex-direction:column;justify-content:flex-end;transform-style:preserve-3d}
 .inv .num{font:700 64px/1 "Readex Pro";color:transparent;-webkit-text-stroke:1px rgba(95,224,207,.55);margin-bottom:auto}
@@ -258,17 +276,19 @@ html{scroll-padding-top:30px;scroll-behavior:smooth;overflow-x:hidden}
 </div></section>
 
 <style>
-.team{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:14px;margin-top:38px}
-.mem{text-align:center;padding:24px 12px;transition:transform .4s}
-.mem:hover{transform:translateY(-6px) scale(1.02)}
-.av{width:72px;height:72px;border-radius:50%;margin:0 auto 12px;display:grid;place-items:center;font:700 26px "Readex Pro";color:#1a1200;background:conic-gradient(from 200deg,#f0cf6a,#22b8a6,#6d6bff,#f0cf6a);box-shadow:0 0 0 4px rgba(255,255,255,.06),0 10px 30px rgba(212,167,44,.35)}
-.mem b{display:block}.mem span{font-size:14px;color:var(--mut)}
+.team{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,170px),1fr));gap:16px;margin-top:38px}
+.mem{text-align:center;padding:10px 10px 16px;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.mem:hover{transform:translateY(-6px)}
+.av{position:relative;aspect-ratio:1;border-radius:18px;overflow:hidden;margin-bottom:12px;display:grid;place-items:center;font:700 54px "Readex Pro";color:#1a1200;background:conic-gradient(from 200deg,#f0cf6a,#22b8a6,#6d6bff,#f0cf6a)}
+.av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.mem:hover .av img{transform:scale(1.06)}
+.av::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);background:linear-gradient(180deg,transparent 60%,rgba(7,7,10,.35))}
+.mem b{display:block;font-weight:600}
 </style>
 <section class="band" id="team"><div class="wrap">
   <div class="eyebrow rv">الفريق</div>
   <h2 class="rv" style="margin-top:10px">وجوه RISEN</h2>
   <div class="team" id="teamg"></div>
-  <p class="note" style="margin-top:14px">المهام التفصيلية لكل عضو تُضاف لاحقاً.</p>
 </div></section>
 
 <style>
@@ -363,61 +383,110 @@ footer a{color:var(--gold2)}
 <script src="config.js"></script>
 <script>
 {
-const EVENTS=[
- {id:"ai-day",type:"يوم دراسي",title:"الذكاء الاصطناعي والابتكار في الرياضة",desc:"مداخلات أساتذة وطلبة حول الذكاء الاصطناعي في التدريب وتحليل الأداء والوقاية من الإصابات، مع عرض مشاريع الطلبة.",date:"2027-01-14T09:00",end:"15:00",place:"قاعة المحاضرات — معهد STAPS",seats:120,
-  mods:[["المحور 1","الذكاء الاصطناعي في التدريب"],["المحور 2","تحليل الأداء بالفيديو والبيانات"],["المحور 3","الوقاية من الإصابات"],["المحور 4","معرض مشاريع الطلبة"]]},
- {id:"open-day",type:"أبواب مفتوحة",title:"اليوم المفتوح لنادي RISEN",desc:"تعرّف على النادي وأعضائه ومشاريعه، وجرّب منصاته وابتكاراته، وسجّل عضويتك في عين المكان.",date:"2027-01-28T10:00",place:"بهو المعهد",seats:0},
- {id:"motion-lab",type:"ورشة تطبيقية",title:"AI Motion Lab: تحليل الحركة بالهاتف",desc:"ورشة يوم كامل لتصوير الحركة الرياضية وتحليلها ببرامج الفيديو والذكاء الاصطناعي، وبناء برنامج تدريبي بمساعدة المساعدات الذكية.",date:"2027-02-11T09:00",place:"قاعة الإعلام الآلي",seats:30}
-];
-const PH={team5:"أعضاء النادي في الملتقى الوطني",forum4a:"فريق التنظيم في ساحة الجامعة",forum4b:"أعضاء RISEN بشارات المنظمين",stand:"جناح النادي: ابتكارات وتتويجات الأعضاء",skeleton:"عرض سترة RevoFit في جناح النادي",awareness:"أعضاء النادي أمام معرض التوعية",hall:"حضور جلسات الملتقى في المدرج",duo:"أعضاء النادي في قاعة المحاضرات"};
-const PHK=Object.keys(PH);
-const DONE=[
- {when:"ديسمبر 2026",title:"الملتقى الوطني: الممارسة الرياضية كآلية وقاية للحد من الآفات الاجتماعية",items:["مشاركة أعضاء النادي في تنظيم الملتقى بجامعة تيسمسيلت","جناح خاص بالنادي لعرض ابتكارات الأعضاء ومنها RevoFit","معرض توعوي حول مخاطر الآفات الاجتماعية"],photos:["forum4a","stand","skeleton","hall"]},
- {when:"ديسمبر 2026",title:"الحملة الوطنية للتحسيس من آفة المخدرات والمؤثرات العقلية",items:["ورشة تفاعلية بالمعهد: جدارية «لا» العملاقة من رسائل الزوار المجهولة","منصة رقمية «جدار لا الحي» لاستقبال الرسائل المجهولة وعرضها على شاشة مباشرة","فيديو توعوي من تقديم أعضاء النادي: نعم للرياضة والحياة","روبورتاج لليوم التحسيسي بحضور مدير الجامعة ومدير المعهد وضيوف"]},
- {when:"نوفمبر 2026",title:"منصة الذاكرة الوطنية",items:["منصة رقمية عن ثورة التحرير حسب الولايات، انطلاقاً من تيسمسيلت، بمناسبة عيد الفاتح من نوفمبر"]}
-];
 const INNOV=[["منصة أمل","منصة رقمية لدعم المتعافين من الإدمان ومرافقتهم، نُشرت ضمن #ابتكارات_النادي."],["جدار لا الحي","جدار رقمي تفاعلي: رسائل مجهولة عبر رمز QR، مع إشراف وعرض مباشر خلال الحملات."],["منصة الذاكرة الوطنية","خريطة تفاعلية للجزائر تعرض محطات الثورة التحريرية ولاية بولاية."]];
-const TEAM=[["سعد السعود طاهر","إخراج وتركيب، تطوير المنصات"],["إيمان","عضو في النادي"],["صلاح","عضو في النادي"],["بن صحراوي يونس","عضو في النادي"],["بوخاري يونس","عضو في النادي"],["وداد","عضو في النادي"],["شيماء","عضو في النادي"],["عبد الرحمن زواتنية","تصوير"],["عزيز حاجب","صوت"]];
 const FAQ=[["من يمكنه الانضمام إلى النادي؟","كل طلبة معهد STAPS بتيسمسيلت، من ليسانس 1 إلى الدكتوراه."],["هل أحتاج خبرة في البرمجة أو البحث؟","لا. النادي يستقبل المبتدئين ويكوّنهم عبر الورشات والعمل في فرق."],["هل الأنشطة مجانية؟","نعم، أنشطة النادي مفتوحة لطلبة المعهد دون مقابل."],["هل التسجيل يضمن لي مقعداً في الورشة؟","المقاعد محدودة، ويتلقى المقبولون تأكيداً من النادي قبل الموعد."],["هل أحتاج حاسوباً للورشات التطبيقية؟","يُستحسن إحضار حاسوب أو هاتف ذكي، وسيُذكر ذلك في تفاصيل كل ورشة."],["كيف أتواصل مع النادي؟","عبر صفحة النادي على فيسبوك: facebook.com/RISEN.CLUB"]];
 const INTS=["البحث العلمي","التكنولوجيا والبرمجة","الإعلام والتصوير","التنظيم والتنشيط","التوعية الصحية"];
 const MON=["جانفي","فيفري","مارس","أفريل","ماي","جوان","جويلية","أوت","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=id=>document.getElementById(id);
 const hm=d=>String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0");
+const src=u=>{u=String(u||"");return /^https:\/\/[a-z0-9.-]+\.supabase\.co\//.test(u)||/^img\/[\w./-]+$/.test(u)?u:""};
+const C=window.RISEN_CONFIG||{};
+let sb=null;try{if(window.supabase&&C.url&&C.key&&!C.url.includes("YOUR_"))sb=window.supabase.createClient(C.url,C.key,{auth:{persistSession:false}})}catch(_){sb=null}
 
-$("stats").innerHTML=[[DONE.length,"محطات منجزة"],[INNOV.length,"ابتكارات"],[PHK.length,"صور من الميدان"]].map(([n,l])=>`<div class="stat gl"><b data-n="${n}">0</b><span>${l}</span></div>`).join("");
+/* ---------- Fallback content (used only if the database can't be reached) ---------- */
+const FALLBACK={
+ events:[{slug:"ai-day",type:"يوم دراسي",title:"الذكاء الاصطناعي والابتكار في الرياضة",description:"مداخلات أساتذة وطلبة حول الذكاء الاصطناعي في التدريب وتحليل الأداء والوقاية من الإصابات، مع عرض مشاريع الطلبة.",starts_at:"2027-01-14T09:00:00+01:00",end_time:"15:00",place:"قاعة المحاضرات — معهد STAPS",seats:120,modules:[["المحور 1","الذكاء الاصطناعي في التدريب"],["المحور 2","تحليل الأداء بالفيديو والبيانات"],["المحور 3","الوقاية من الإصابات"],["المحور 4","معرض مشاريع الطلبة"]]}],
+ achievements:[{when_label:"ديسمبر 2026",title:"الملتقى الوطني: الممارسة الرياضية كآلية وقاية للحد من الآفات الاجتماعية",items:["مشاركة أعضاء النادي في تنظيم الملتقى بجامعة تيسمسيلت","جناح خاص بالنادي لعرض ابتكارات الأعضاء ومنها RevoFit"],photos:["img/forum4a.jpg","img/stand.jpg","img/skeleton.jpg","img/hall.jpg"]}],
+ gallery:["team5","forum4a","forum4b","stand","skeleton","awareness","hall","duo"].map(k=>({src:`img/${k}.jpg`,caption:"",tag:"الملتقى الوطني — ديسمبر 2026"})),
+ videos:[{title:"من أنشطة النادي",description:"لقطات من مشاركة أعضاء RISEN في الملتقى الوطني بجامعة تيسمسيلت.",url:"https://www.facebook.com/share/r/1Ea6CxDGyC/",cover:"img/forum4b.jpg"}],
+ team:["سعد السعود طاهر","علاء الدين سالم","إيمان","صلاح","بن صحراوي يونس","بوخاري يونس","وداد","شيماء","عبد الرحمن زواتنية","عزيز حاجب"].map(name=>({name,photo:null}))
+};
+let EVENTS=[],PHOTOS=[],nd=null;
+
+/* ---------- Static parts ---------- */
 const words=["بحث علمي","ابتكار رياضي","ذكاء اصطناعي","توعية","تحليل الأداء","منصات رقمية","STAPS تيسمسيلت"];
 $("mq").innerHTML=[...words,...words].map(w=>`<span>${w}</span>`).join("");
+$("inv").innerHTML=INNOV.map(([t,d],i)=>`<div class="gl card rv tilt"><div class="num">0${i+1}</div><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join("");
+$("faql").innerHTML=FAQ.map(([q,a])=>`<details class="gl rv"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("");
+$("j-int").innerHTML=INTS.map(t=>`<label><input type="checkbox" value="${esc(t)}">${esc(t)}</label>`).join("");
+const skel='<p class="note">جارٍ التحميل…</p>';
+["evs","gal","teamg","vgrid"].forEach(id=>$(id).innerHTML=skel);
 
-const now=new Date();const nx=EVENTS.find(e=>e.seats&&new Date(e.date)>now)||EVENTS[0];const nd=new Date(nx.date);
-$("spotbox").innerHTML=`<div><div class="eyebrow">النشاط القادم</div><h2>${esc(nx.title)}</h2><p class="lead">${esc(nx.desc)}</p>
- <div class="mods">${(nx.mods||[]).map(([a,b])=>`<div class="mod"><small>${esc(a)}</small><b>${esc(b)}</b></div>`).join("")}</div>
- <p class="note">التاريخ والبرنامج نموذجيان.</p></div>
+/* ---------- Video helpers ---------- */
+const ytId=u=>{const m=String(u).match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|shorts\/|embed\/))([\w-]{11})/);return m?m[1]:null};
+const embedUrl=u=>{const y=ytId(u);if(y)return "https://www.youtube-nocookie.com/embed/"+y+"?autoplay=1";if(/^https:\/\/(www\.|web\.|m\.)?(facebook\.com|fb\.watch)\//.test(u))return "https://www.facebook.com/plugins/video.php?href="+encodeURIComponent(u)+"&show_text=false&autoplay=true";return null};
+const isVertical=u=>/\/(reel|share\/r|shorts)\//.test(u);
+
+/* ---------- Renderers ---------- */
+function render(d){
+ const now=new Date();
+ EVENTS=d.events.map(e=>({id:e.slug,type:e.type,title:e.title,desc:e.description||"",date:new Date(e.starts_at),end:e.end_time,place:e.place||"",seats:e.seats||0,mods:Array.isArray(e.modules)?e.modules:[]})).sort((a,b)=>a.date-b.date);
+ const up=EVENTS.filter(e=>e.date>now);
+ // spotlight
+ const nx=up.find(e=>e.seats)||up[0];
+ $("spot").style.display=nx?"":"none";
+ if(nx){nd=nx.date;$("spotbox").innerHTML=`<div><div class="eyebrow">النشاط القادم</div><h2>${esc(nx.title)}</h2><p class="lead">${esc(nx.desc)}</p>
+ <div class="mods">${nx.mods.map(m=>`<div class="mod"><small>${esc(m[0])}</small><b>${esc(m[1])}</b></div>`).join("")}</div></div>
  <div><div class="cdbig" id="cdb"></div>
- <div class="info"><div><span>التاريخ</span><b>${nd.getDate()} ${MON[nd.getMonth()]} ${nd.getFullYear()}</b></div><div><span>التوقيت</span><b>${hm(nd)}${nx.end?" – "+nx.end:""}</b></div><div><span>المكان</span><b>${esc(nx.place)}</b></div><div><span>المقاعد</span><b>${nx.seats} مقعداً</b></div><div><span>التنظيم</span><b>نادي RISEN</b></div></div>
- <button class="btn" data-ev="${nx.id}" style="width:100%">احجز مقعدك الآن</button></div>`;
-
-$("evs").innerHTML=EVENTS.map(e=>{const d=new Date(e.date);return `<article class="gl ev rv">
- <div class="top"><span class="tag">${esc(e.type)}</span><div class="dt"><b>${d.getDate()}</b><span>${MON[d.getMonth()]} ${d.getFullYear()}</span></div></div>
+ <div class="info"><div><span>التاريخ</span><b>${nd.getDate()} ${MON[nd.getMonth()]} ${nd.getFullYear()}</b></div><div><span>التوقيت</span><b>${hm(nd)}${nx.end?" – "+esc(nx.end):""}</b></div><div><span>المكان</span><b>${esc(nx.place)}</b></div><div><span>المقاعد</span><b>${nx.seats?nx.seats+" مقعداً":"دخول حر"}</b></div><div><span>التنظيم</span><b>نادي RISEN</b></div></div>
+ ${nx.seats?`<button class="btn" data-ev="${esc(nx.id)}" style="width:100%">احجز مقعدك الآن</button>`:""}</div>`;tick()}
+ // agenda
+ $("evs").innerHTML=up.length?up.map(e=>{const t=e.date;return `<article class="gl ev rv">
+ <div class="top"><span class="tag">${esc(e.type)}</span><div class="dt"><b>${t.getDate()}</b><span>${MON[t.getMonth()]} ${t.getFullYear()}</span></div></div>
  <h3>${esc(e.title)}</h3><p>${esc(e.desc)}</p>
- <div class="meta"><span>${esc(e.place)}</span><span>${hm(d)}</span><span>${e.seats?e.seats+" مقعداً":"دخول حر"}</span></div>
- ${e.seats?`<button class="btn" data-ev="${e.id}">سجّل الآن</button>`:`<span class="note">لا يتطلب تسجيلاً</span>`}</article>`}).join("");
+ <div class="meta"><span>${esc(e.place)}</span><span>${hm(t)}</span><span>${e.seats?e.seats+" مقعداً":"دخول حر"}</span></div>
+ ${e.seats?`<button class="btn" data-ev="${esc(e.id)}">سجّل الآن</button>`:`<span class="note">لا يتطلب تسجيلاً</span>`}</article>`}).join(""):'<p class="lead">لا توجد أنشطة معلنة حالياً. تابعوا صفحة النادي على فيسبوك.</p>';
+ // photos (gallery + achievements) for the lightbox
+ PHOTOS=[];const add=(s,c)=>{s=src(s);if(!s)return -1;let i=PHOTOS.findIndex(p=>p.src===s);if(i<0){PHOTOS.push({src:s,caption:c||""});i=PHOTOS.length-1}else if(c&&!PHOTOS[i].caption)PHOTOS[i].caption=c;return i};
+ const gal=d.gallery.map(g=>({...g,i:add(g.src,g.caption)})).filter(g=>g.i>=0);
+ // achievements timeline
+ $("tl").querySelectorAll(".it").forEach(n=>n.remove());
+ $("tl").insertAdjacentHTML("beforeend",d.achievements.map(x=>{const ph=(x.photos||[]).map(p=>add(p,x.title)).filter(i=>i>=0);return `<div class="gl it rv"><div class="when">${esc(x.when_label)}</div><h3>${esc(x.title)}</h3>${(x.items||[]).length?`<ul>${x.items.map(i=>`<li>${esc(i)}</li>`).join("")}</ul>`:""}${ph.length?`<div class="thumbs">${ph.map(i=>`<button type="button" data-ph="${i}" aria-label="${esc(PHOTOS[i].caption)}"><img src="${esc(PHOTOS[i].src)}" alt="" loading="lazy"></button>`).join("")}</div>`:""}</div>`}).join(""));
+ $("done").style.display=d.achievements.length?"":"none";
+ // gallery
+ $("gal").innerHTML=gal.map(g=>`<button type="button" class="gi gl rv" data-ph="${g.i}"><img src="${esc(PHOTOS[g.i].src)}" alt="${esc(g.caption||"صورة من أنشطة النادي")}" loading="lazy">${g.caption||g.tag?`<span class="cap">${g.tag?`<b>${esc(g.tag)}</b>`:""}${esc(g.caption)}</span>`:""}</button>`).join("");
+ $("gallery").style.display=gal.length?"":"none";
+ // videos
+ const vids=d.videos.filter(v=>/^https:\/\//.test(v.url));
+ $("vgrid").innerHTML=vids.map((v,i)=>{const y=ytId(v.url);const cov=src(v.cover)||(y?`https://i.ytimg.com/vi/${y}/hqdefault.jpg`:"img/og.jpg");return `<article class="vcard rv">
+  <div class="vbox gl ${isVertical(v.url)?"":"wide"}"><div class="inner" data-vi="${i}"><img src="${esc(cov)}" alt="" loading="lazy">${embedUrl(v.url)?`<button class="play" data-play="${i}" aria-label="تشغيل الفيديو"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></button>`:""}</div></div>
+  <h3>${esc(v.title)}</h3>${v.description?`<p>${esc(v.description)}</p>`:""}<a class="vlink" href="${esc(v.url)}" target="_blank" rel="noopener">${/facebook|fb\.watch/.test(v.url)?"شاهد على فيسبوك":/youtu/.test(v.url)?"شاهد على يوتيوب":"فتح الرابط"} ↗</a></article>`}).join("");
+ window.__vids=vids;
+ $("videos").style.display=vids.length?"":"none";
+ // team
+ $("teamg").innerHTML=d.team.map(m=>{const p=src(m.photo);return `<div class="gl mem rv"><div class="av">${p?`<img src="${esc(p)}" alt="${esc(m.name)}" loading="lazy">`:esc(String(m.name).trim()[0]||"")}</div><b>${esc(m.name)}</b></div>`}).join("");
+ $("team").style.display=d.team.length?"":"none";
+ // stats
+ $("stats").innerHTML=[[d.achievements.length,"محطات منجزة"],[up.length,"أنشطة قادمة"],[PHOTOS.length,"صور من الميدان"]].map(([n,l])=>`<div class="stat gl"><b data-n="${n}">${n}</b><span>${l}</span></div>`).join("");
+ document.querySelectorAll(".rv:not(.in)").forEach(el=>io?io.observe(el):el.classList.add("in"));
+ onScroll&&onScroll();
+}
 
-$("tl").insertAdjacentHTML("beforeend",DONE.map(x=>`<div class="gl it rv"><div class="when">${esc(x.when)}</div><h3>${esc(x.title)}</h3><ul>${x.items.map(i=>`<li>${esc(i)}</li>`).join("")}</ul>${x.photos?`<div class="thumbs">${x.photos.map(p=>`<button type="button" data-ph="${p}" aria-label="${esc(PH[p])}"><img src="img/${p}.jpg" alt="" loading="lazy"></button>`).join("")}</div>`:""}</div>`).join(""));
-$("gal").innerHTML=PHK.map(p=>`<button type="button" class="gi gl rv" data-ph="${p}"><img src="img/${p}.jpg" alt="${esc(PH[p])}" loading="lazy"><span class="cap"><b>الملتقى الوطني — ديسمبر 2026</b>${esc(PH[p])}</span></button>`).join("");
+async function loadContent(){
+ if(!sb)return FALLBACK;
+ const q=(t,o,a=true)=>sb.from(t).select("*").eq("published",true).order(o,{ascending:a});
+ const timeout=new Promise((_,r)=>setTimeout(()=>r(new Error("timeout")),8000));
+ try{
+  const [e,a,g,v,t]=await Promise.race([Promise.all([q("events","starts_at"),q("achievements","happened_on",false),q("gallery","sort"),q("videos","sort"),q("team","sort")]),timeout]);
+  if([e,a,g,v,t].some(r=>r.error))throw new Error("db");
+  return {events:e.data,achievements:a.data,gallery:g.data,videos:v.data,team:t.data};
+ }catch(_){return FALLBACK}
+}
+
+const tick=()=>{if(!nd||!$("cdb"))return;const s=Math.max(0,(nd-Date.now())/1000);$("cdb").innerHTML=[[Math.floor(s/86400),"يوم"],[Math.floor(s%86400/3600),"ساعة"],[Math.floor(s%3600/60),"دقيقة"],[Math.floor(s%60),"ثانية"]].map(([v,l])=>`<div><b>${String(v).padStart(2,"0")}</b><small>${l}</small></div>`).join("")};
+setInterval(tick,1000);
+
+/* ---------- Lightbox ---------- */
 const lb=$("lb");let li=0;
-const show=i=>{li=(i+PHK.length)%PHK.length;const k=PHK[li];$("lb-i").src="img/"+k+".jpg";$("lb-i").alt=PH[k];$("lb-c").textContent=PH[k]};
-document.addEventListener("click",e=>{const b=e.target.closest("[data-ph]");if(!b)return;show(PHK.indexOf(b.dataset.ph));try{lb.showModal()}catch(_){lb.setAttribute("open","")}});
+const show=i=>{if(!PHOTOS.length)return;li=(i+PHOTOS.length)%PHOTOS.length;$("lb-i").src=PHOTOS[li].src;$("lb-i").alt=PHOTOS[li].caption;$("lb-c").textContent=PHOTOS[li].caption};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-ph]");if(!b)return;show(+b.dataset.ph);try{lb.showModal()}catch(_){lb.setAttribute("open","")}});
 $("lb-n").addEventListener("click",()=>show(li+1));$("lb-p").addEventListener("click",()=>show(li-1));$("lb-x").addEventListener("click",()=>lb.close());
 lb.addEventListener("keydown",e=>{if(e.key==="ArrowLeft")show(li+1);if(e.key==="ArrowRight")show(li-1)});
 lb.addEventListener("click",e=>{if(e.target===lb)lb.close()});
-$("inv").innerHTML=INNOV.map(([t,d],i)=>`<div class="gl card rv tilt"><div class="num">0${i+1}</div><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join("");
-$("teamg").innerHTML=TEAM.map(([n,r])=>`<div class="gl mem rv"><div class="av">${esc(n.trim()[0])}</div><b>${esc(n)}</b><span>${esc(r)}</span></div>`).join("");
-$("faql").innerHTML=FAQ.map(([q,a])=>`<details class="gl rv"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("");
-$("j-int").innerHTML=INTS.map((t,i)=>`<label><input type="checkbox" value="${esc(t)}">${esc(t)}</label>`).join("");
+/* ---------- Video play ---------- */
+document.addEventListener("click",e=>{const b=e.target.closest("[data-play]");if(!b)return;const v=(window.__vids||[])[+b.dataset.play];const u=v&&embedUrl(v.url);if(!u)return;const f=document.createElement("iframe");f.src=u;f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;f.title=v.title;b.parentElement.appendChild(f);b.remove()});
 
-const tick=()=>{const s=Math.max(0,(nd-Date.now())/1000);$("cdb").innerHTML=[[Math.floor(s/86400),"يوم"],[Math.floor(s%86400/3600),"ساعة"],[Math.floor(s%3600/60),"دقيقة"],[Math.floor(s%60),"ثانية"]].map(([v,l])=>`<div><b>${String(v).padStart(2,"0")}</b><small>${l}</small></div>`).join("")};
-tick();setInterval(tick,1000);
 
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const count=el=>{const n=+el.dataset.n;if(reduce){el.textContent=n;return}let t0=null;const f=t=>{t0??=t;const p=Math.min(1,(t-t0)/1400);el.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
@@ -429,6 +498,7 @@ const onScroll=()=>{const tl=$("tl"),r=tl.getBoundingClientRect();const p=Math.m
  let cur="";for(const a of document.querySelectorAll("#links a")){const s=document.querySelector(a.getAttribute("href"));if(s&&s.getBoundingClientRect().top<innerHeight*.4)cur=a}
  document.querySelectorAll("#links a").forEach(a=>a.classList.toggle("on",a===cur))};
 addEventListener("scroll",onScroll,{passive:true});onScroll();
+loadContent().then(render);
 const dock=$("dock");let lastY=scrollY;
 addEventListener("scroll",()=>{const y=scrollY,d=y-lastY;if(Math.abs(d)>8){dock.classList.toggle("hide",d>0&&y>400);lastY=y}},{passive:true});
 
@@ -439,8 +509,6 @@ if(!reduce&&matchMedia("(hover:hover)").matches){
  const blobs=document.querySelectorAll(".blob");addEventListener("pointermove",e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;blobs.forEach((b,i)=>b.style.translate=`${x*(i+1)*30}px ${y*(i+1)*30}px`)},{passive:true});
 }
 
-const C=window.RISEN_CONFIG||{};
-let sb=null;try{if(window.supabase&&C.url&&C.key&&!C.url.includes("YOUR_"))sb=window.supabase.createClient(C.url,C.key,{auth:{persistSession:false}})}catch(_){sb=null}
 const OFF="التسجيل غير متاح حالياً. راسلنا على صفحة فيسبوك facebook.com/RISEN.CLUB";
 const okContact=v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)||/^\+?[0-9\s]{9,15}$/.test(v);
 const ERR=e=>{const m=String(e&&e.message||"");if(e&&e.code==="23505")return "أنت مسجّل مسبقاً في هذا النشاط.";if(m.includes("rate"))return "أرسلت طلبات كثيرة، حاول بعد قليل.";return "تعذّر الإرسال، حاول مجدداً أو راسلنا على فيسبوك."};

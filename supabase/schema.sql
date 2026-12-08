@@ -98,3 +98,79 @@ create policy "admins see admin list" on public.admins for select to authenticat
 
 -- Add the club office emails here (lowercase):
 insert into public.admins (email) values ('sstaher97@gmail.com') on conflict do nothing;
+
+-- ===================================================================
+-- Content management (events, achievements, gallery, videos, team)
+-- Public reads published rows; only admins write. Media bucket: public read, admin write.
+-- ===================================================================
+create table if not exists public.events (
+  id uuid primary key default gen_random_uuid(),
+  slug text not null unique check (slug ~ '^[a-z0-9-]{2,40}$'),
+  type text not null default 'نشاط' check (char_length(type) <= 40),
+  title text not null check (char_length(title) between 2 and 160),
+  description text check (char_length(description) <= 2000),
+  starts_at timestamptz not null,
+  end_time text check (char_length(end_time) <= 10),
+  place text check (char_length(place) <= 160),
+  seats int not null default 0 check (seats between 0 and 5000),
+  modules jsonb not null default '[]'::jsonb,
+  published boolean not null default true,
+  created_at timestamptz not null default now()
+);
+create table if not exists public.achievements (
+  id uuid primary key default gen_random_uuid(),
+  when_label text not null check (char_length(when_label) <= 60),
+  happened_on date not null default current_date,
+  title text not null check (char_length(title) between 2 and 200),
+  items text[] not null default '{}' check (cardinality(items) <= 20),
+  photos text[] not null default '{}' check (cardinality(photos) <= 12),
+  published boolean not null default true,
+  created_at timestamptz not null default now()
+);
+create table if not exists public.gallery (
+  id uuid primary key default gen_random_uuid(),
+  src text not null check (char_length(src) <= 500),
+  caption text check (char_length(caption) <= 200),
+  tag text check (char_length(tag) <= 80),
+  sort int not null default 0,
+  published boolean not null default true,
+  created_at timestamptz not null default now()
+);
+create table if not exists public.videos (
+  id uuid primary key default gen_random_uuid(),
+  title text not null check (char_length(title) between 2 and 160),
+  description text check (char_length(description) <= 600),
+  url text not null check (url ~ '^https://' and char_length(url) <= 500),
+  cover text check (char_length(cover) <= 500),
+  sort int not null default 0,
+  published boolean not null default true,
+  created_at timestamptz not null default now()
+);
+create table if not exists public.team (
+  id uuid primary key default gen_random_uuid(),
+  name text not null check (char_length(name) between 2 and 80),
+  photo text check (char_length(photo) <= 500),
+  sort int not null default 0,
+  published boolean not null default true,
+  created_at timestamptz not null default now()
+);
+do $$ declare t text; begin
+  foreach t in array array['events','achievements','gallery','videos','team'] loop
+    execute format('alter table public.%I enable row level security', t);
+    execute format('revoke all on public.%I from anon, authenticated', t);
+    execute format('grant select on public.%I to anon, authenticated', t);
+    execute format('grant insert, update, delete on public.%I to authenticated', t);
+    execute format('create policy "public reads published %1$s" on public.%1$I for select to anon using (published)', t);
+    execute format('create policy "signed-in reads %1$s" on public.%1$I for select to authenticated using (published or public.is_admin())', t);
+    execute format('create policy "admins insert %1$s" on public.%1$I for insert to authenticated with check (public.is_admin())', t);
+    execute format('create policy "admins update %1$s" on public.%1$I for update to authenticated using (public.is_admin()) with check (public.is_admin())', t);
+    execute format('create policy "admins delete %1$s" on public.%1$I for delete to authenticated using (public.is_admin())', t);
+  end loop;
+end $$;
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('media', 'media', true, 5242880, array['image/jpeg','image/png','image/webp'])
+on conflict (id) do nothing;
+create policy "admins upload media" on storage.objects for insert to authenticated with check (bucket_id = 'media' and public.is_admin());
+create policy "admins update media" on storage.objects for update to authenticated using (bucket_id = 'media' and public.is_admin()) with check (bucket_id = 'media' and public.is_admin());
+create policy "admins delete media" on storage.objects for delete to authenticated using (bucket_id = 'media' and public.is_admin());
+create policy "admins list media" on storage.objects for select to authenticated using (bucket_id = 'media' and public.is_admin());

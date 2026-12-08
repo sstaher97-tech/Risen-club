@@ -8,17 +8,20 @@
 <link rel="icon" type="image/png" href="img/logo-sm.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
 <style>
-/* Admin: same liquid-glass night palette as the public site, quieter, built for tables */
-:root{color-scheme:dark;--bg:#07070a;--ink:#f4efe4;--mut:#b4ad9e;--gold:#d4a72c;--gold2:#f0cf6a;--teal:#22b8a6;--teal2:#5fe0cf;--ind2:#a3a2ff;--edge:rgba(255,255,255,.14);--glass:rgba(255,255,255,.06)}
+/* Admin: same liquid-glass night palette as the public site, quieter, built for phones and tables */
+:root{color-scheme:dark;--bg:#07070a;--ink:#f4efe4;--mut:#b4ad9e;--gold:#d4a72c;--gold2:#f0cf6a;--teal:#22b8a6;--teal2:#5fe0cf;--ind2:#a3a2ff;--red:#ff8a7a;--edge:rgba(255,255,255,.14);--glass:rgba(255,255,255,.06)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 20% -10%,rgba(212,167,44,.25),transparent 50%),radial-gradient(ellipse at 100% 100%,rgba(34,184,166,.18),transparent 50%),var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",system-ui,sans-serif}
-h1,h2{font-family:"Readex Pro",sans-serif;margin:0;line-height:1.2}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 20% -10%,rgba(212,167,44,.25),transparent 50%),radial-gradient(ellipse at 100% 100%,rgba(34,184,166,.18),transparent 50%),var(--bg);background-attachment:fixed;color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",system-ui,sans-serif}
+h1,h2,h3{font-family:"Readex Pro",sans-serif;margin:0;line-height:1.25}
 .gl{background:linear-gradient(135deg,rgba(255,255,255,.09),rgba(255,255,255,.03));border:1px solid var(--edge);border-radius:22px;backdrop-filter:blur(18px);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 20px 50px rgba(0,0,0,.4)}
 .wrap{max-width:1240px;margin:auto;padding:24px max(4vw,14px) 60px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:999px;border:0;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#160f00;font:600 15px "IBM Plex Sans Arabic";cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 18px;border-radius:999px;border:0;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#160f00;font:600 15px "IBM Plex Sans Arabic";cursor:pointer;text-decoration:none}
 .btn.gh{background:var(--glass);color:var(--ink);border:1px solid var(--edge)}
 .btn.sm{min-height:36px;padding:0 12px;font-size:14px}
-input,select{min-height:46px;padding:8px 14px;border-radius:12px;border:1px solid var(--edge);background:rgba(0,0,0,.35);color:var(--ink);font:16px "IBM Plex Sans Arabic";width:100%}
+.btn.del{color:var(--red)}
+.btn:disabled{opacity:.5;cursor:wait}
+input,select,textarea{min-height:46px;padding:8px 14px;border-radius:12px;border:1px solid var(--edge);background:rgba(0,0,0,.35);color:var(--ink);font:16px "IBM Plex Sans Arabic";width:100%}
+textarea{min-height:96px;resize:vertical;line-height:1.7}
 select option{background:#151310}
 :focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:22px}
@@ -28,9 +31,10 @@ select option{background:#151310}
 .msg{min-height:22px;color:var(--gold2);font-size:15px}
 .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}
 .kpi{padding:16px 18px}.kpi b{display:block;font:700 30px "Readex Pro";color:var(--gold2)}.kpi:nth-child(2) b{color:var(--teal2)}.kpi:nth-child(3) b{color:var(--ind2)}.kpi span{font-size:13px;color:var(--mut)}
-.tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
-.tabs button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--edge);background:var(--glass);color:var(--ink);font:500 15px "IBM Plex Sans Arabic";cursor:pointer}
+.tabs{display:flex;gap:6px;margin-bottom:14px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.tabs button{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--edge);background:var(--glass);color:var(--ink);font:500 15px "IBM Plex Sans Arabic";cursor:pointer}
 .tabs button.on{background:linear-gradient(135deg,rgba(34,184,166,.4),rgba(109,107,255,.35))}
+.tabs .sep{flex:none;width:1px;background:var(--edge);margin:6px 4px}
 .tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:14px;margin-bottom:12px}
 .tools input,.tools select{width:auto;flex:1 1 180px}
 .panel{padding:6px 14px 14px;overflow-x:auto}
@@ -41,8 +45,37 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--mut);font-
 .st{min-height:36px;padding:4px 10px;width:auto;font-size:14px}
 .empty{padding:30px;text-align:center;color:var(--mut)}
 .hide{display:none!important}
-@media(max-width:700px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
- thead{display:none}tr{display:grid;padding:10px 0;border-bottom:1px solid var(--edge)}td{border:0;padding:3px 0;display:flow-root;padding-inline-start:7.5em}td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mut);font-size:13px}}
+/* content cards */
+.chead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:16px 18px;margin-bottom:12px}
+.chead p{margin:4px 0 0;color:var(--mut);font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:12px}
+.ci{padding:12px;display:flex;flex-direction:column;gap:10px}
+.ci .th{aspect-ratio:16/10;border-radius:14px;overflow:hidden;background:rgba(0,0,0,.35);display:grid;place-items:center;color:var(--mut);font:700 40px "Readex Pro"}
+.ci .th img{width:100%;height:100%;object-fit:cover}
+.ci.sq .th{aspect-ratio:1}
+.ci b{display:block;font-weight:600}.ci small{color:var(--mut);font-size:13px;display:block}
+.ci .act{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}
+.badge{display:inline-block;font-size:12px;padding:2px 10px;border-radius:999px;background:rgba(255,138,122,.15);color:var(--red);border:1px solid rgba(255,138,122,.3)}
+/* editor dialog */
+dialog{border:1px solid var(--edge);border-radius:24px;padding:0;width:min(640px,96vw);max-height:92vh;background:rgba(18,17,14,.96);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.6)}
+dialog::backdrop{background:rgba(0,0,0,.6);backdrop-filter:blur(6px)}
+.dh{position:sticky;top:0;z-index:2;background:rgba(18,17,14,.98);padding:16px 20px;border-bottom:1px solid var(--edge);display:flex;justify-content:space-between;align-items:center;gap:10px}
+.dh button{background:var(--glass);border:1px solid var(--edge);border-radius:50%;color:inherit;font-size:22px;cursor:pointer;width:44px;height:44px;flex:none}
+#ef{padding:18px 20px 22px;display:grid;gap:14px}
+#ef label{display:grid;gap:6px;font-size:15px;font-weight:500}
+#ef .hint{font-size:13px;color:var(--mut);font-weight:400}
+#ef .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#ef .chk{display:flex;align-items:center;gap:10px;font-weight:400}
+#ef .chk input{width:22px;min-height:22px;accent-color:#d4a72c}
+.pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:8px}
+.pic{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;border:1px solid var(--edge)}
+.pic img{width:100%;height:100%;object-fit:cover}
+.pic button{position:absolute;top:4px;inset-inline-start:4px;width:30px;height:30px;border-radius:50%;border:0;background:rgba(0,0,0,.7);color:#fff;font-size:16px;cursor:pointer}
+.drop{display:grid;place-items:center;gap:4px;padding:18px;border:1.5px dashed rgba(240,207,106,.45);border-radius:14px;text-align:center;color:var(--mut);cursor:pointer;font-size:14px}
+.drop input{display:none}
+.foot{display:flex;gap:10px;justify-content:flex-start;flex-wrap:wrap}
+@media(max-width:700px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}#ef .row{grid-template-columns:1fr}
+ #tbl thead{display:none}#tbl tr{display:grid;padding:10px 0;border-bottom:1px solid var(--edge)}#tbl td{border:0;padding:3px 0;display:flow-root;padding-inline-start:7.5em}#tbl td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mut);font-size:13px}}
 </style>
 </head>
 <body>
@@ -62,20 +95,37 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--mut);font-
 <main id="app" class="wrap hide">
   <div class="top">
     <div style="display:flex;align-items:center;gap:14px"><img src="img/logo-sm.png" alt=""><div><h1 style="font-size:24px">لوحة الإدارة</h1><div style="color:var(--mut);font-size:14px" id="who"></div></div></div>
-    <div style="display:flex;gap:8px"><a class="btn gh" href="./">الموقع</a><button class="btn gh" id="out">خروج</button></div>
+    <div style="display:flex;gap:8px"><a class="btn gh" href="./" target="_blank" rel="noopener">عرض الموقع ↗</a><button class="btn gh" id="out">خروج</button></div>
   </div>
   <div class="kpis" id="kpis"></div>
-  <div class="tabs"><button class="on" data-t="registrations">التسجيلات في الأنشطة</button><button data-t="members">طلبات الانضمام</button></div>
-  <div class="gl tools">
-    <input id="q" placeholder="بحث بالاسم أو التواصل">
-    <select id="fev"></select>
-    <select id="fst"></select>
-    <button class="btn sm" id="csv">تصدير CSV</button>
-    <button class="btn gh sm" id="rf">تحديث</button>
+  <div class="tabs" id="tabs">
+    <button class="on" data-t="registrations">التسجيلات</button><button data-t="members">طلبات الانضمام</button><span class="sep"></span>
+    <button data-t="events">الأنشطة</button><button data-t="achievements">الإنجازات</button><button data-t="gallery">الصور</button><button data-t="videos">الفيديو</button><button data-t="team">الفريق</button>
   </div>
-  <div class="gl panel"><table><thead id="th"></thead><tbody id="tb"></tbody></table><div class="empty hide" id="empty">لا توجد بيانات.</div></div>
+
+  <div id="vreq">
+    <div class="gl tools">
+      <input id="q" placeholder="بحث بالاسم أو التواصل">
+      <select id="fev"></select>
+      <select id="fst"></select>
+      <button class="btn sm" id="csv">تصدير CSV</button>
+      <button class="btn gh sm" id="rf">تحديث</button>
+    </div>
+    <div class="gl panel"><table id="tbl"><thead id="th"></thead><tbody id="tb"></tbody></table><div class="empty hide" id="empty">لا توجد بيانات.</div></div>
+  </div>
+
+  <div id="vcms" class="hide">
+    <div class="gl chead"><div><h2 style="font-size:20px" id="ctitle"></h2><p id="chint"></p></div><button class="btn" id="cadd">+ إضافة</button></div>
+    <div class="cards" id="cards"></div>
+    <div class="empty hide" id="cempty">لا يوجد محتوى بعد. اضغط «إضافة».</div>
+  </div>
   <div class="msg" id="amsg" role="status" style="margin-top:10px"></div>
 </main>
+
+<dialog id="ed">
+  <div class="dh"><h3 id="etitle"></h3><button type="button" id="ex" aria-label="إغلاق">×</button></div>
+  <form id="ef" novalidate></form>
+</dialog>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="config.js"></script>
@@ -84,64 +134,206 @@ td.n{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--mut);font-
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const C=window.RISEN_CONFIG||{};
-const EV={"ai-day":"اليوم الدراسي: الذكاء الاصطناعي","open-day":"اليوم المفتوح","motion-lab":"AI Motion Lab"};
 const ST={registrations:{pending:"قيد الانتظار",confirmed:"مؤكد",cancelled:"ملغى"},members:{new:"جديد",accepted:"مقبول",rejected:"مرفوض"}};
-let sb=null,tab="registrations",data={registrations:[],members:[]};
-if(!window.supabase||!C.url||C.url.includes("YOUR_")){$("lmsg").textContent="لم تُضبط إعدادات قاعدة البيانات بعد (config.js).";}
+let sb=null,tab="registrations",data={registrations:[],members:[]},content={},evNames={};
+if(!window.supabase||!C.url||C.url.includes("YOUR_"))$("lmsg").textContent="لم تُضبط إعدادات قاعدة البيانات بعد (config.js).";
 else sb=window.supabase.createClient(C.url,C.key);
+const fmt=t=>new Date(t).toLocaleString("ar-DZ",{dateStyle:"medium",timeStyle:"short",timeZone:"Africa/Algiers"});
+const say=t=>{$("amsg").textContent=t;clearTimeout(say.t);say.t=setTimeout(()=>$("amsg").textContent="",5000)};
+const imgOk=u=>/^https:\/\/[a-z0-9.-]+\.supabase\.co\//.test(u||"")||/^img\/[\w./-]+$/.test(u||"");
 
-const fmt=t=>new Date(t).toLocaleString("ar-DZ",{dateStyle:"medium",timeStyle:"short"});
-
+/* ================= Auth ================= */
 async function enter(){
  const {data:{session}}=await sb.auth.getSession();if(!session)return;
  const {data:ok,error}=await sb.rpc("is_admin");
  if(error||!ok){$("lmsg").textContent="هذا الحساب ليس من مسيّري النادي.";await sb.auth.signOut();return}
- $("who").textContent=session.user.email;$("login").classList.add("hide");$("app").classList.remove("hide");load()}
-
+ $("who").textContent=session.user.email;$("login").classList.add("hide");$("app").classList.remove("hide");
+ await Promise.all([load(),loadContent("events")]);show()}
 $("flogin").addEventListener("submit",async e=>{e.preventDefault();if(!sb)return;$("lmsg").textContent="جارٍ الدخول…";
  const {error}=await sb.auth.signInWithPassword({email:$("em").value.trim(),password:$("pw").value});
  if(error){$("lmsg").textContent="البريد أو كلمة السر غير صحيحة.";return}$("lmsg").textContent="";enter()});
 $("out").addEventListener("click",async()=>{await sb.auth.signOut();location.reload()});
 
-async function load(){$("amsg").textContent="جارٍ التحميل…";
+/* ================= Requests (registrations / members) ================= */
+async function load(){
  const [r,m]=await Promise.all([sb.from("registrations").select("*").order("created_at",{ascending:false}),sb.from("members").select("*").order("created_at",{ascending:false})]);
- if(r.error||m.error){$("amsg").textContent="تعذّر تحميل البيانات.";return}
- data.registrations=r.data;data.members=m.data;$("amsg").textContent="";filters();render()}
-
+ if(r.error||m.error){say("تعذّر تحميل البيانات.");return}
+ data.registrations=r.data;data.members=m.data}
+function kpis(){const R=data.registrations,M=data.members;
+ $("kpis").innerHTML=[[R.length,"تسجيل في الأنشطة"],[M.length,"طلب انضمام"],[R.filter(x=>x.status==="confirmed").length,"تسجيل مؤكد"],[M.filter(x=>x.status==="new").length,"طلب جديد للمراجعة"]].map(([n,l])=>`<div class="gl kpi"><b>${n}</b><span>${l}</span></div>`).join("")}
 function filters(){const evs=[...new Set(data.registrations.map(x=>x.event_id))];
- $("fev").innerHTML=`<option value="">كل الأنشطة</option>`+evs.map(e=>`<option value="${esc(e)}">${esc(EV[e]||e)}</option>`).join("");
+ $("fev").innerHTML=`<option value="">كل الأنشطة</option>`+evs.map(e=>`<option value="${esc(e)}">${esc(evNames[e]||e)}</option>`).join("");
  $("fev").classList.toggle("hide",tab!=="registrations");
  $("fst").innerHTML=`<option value="">كل الحالات</option>`+Object.entries(ST[tab]).map(([k,v])=>`<option value="${k}">${v}</option>`).join("")}
-
 function rows(){const q=$("q").value.trim().toLowerCase(),ev=$("fev").value,st=$("fst").value;
  return data[tab].filter(x=>(!q||(x.name+" "+x.contact).toLowerCase().includes(q))&&(!ev||tab!=="registrations"||x.event_id===ev)&&(!st||x.status===st))}
-
-function render(){
- const R=data.registrations,M=data.members;
- $("kpis").innerHTML=[[R.length,"تسجيل في الأنشطة"],[M.length,"طلب انضمام"],[R.filter(x=>x.status==="confirmed").length,"تسجيل مؤكد"],[M.filter(x=>x.status==="new").length,"طلب جديد للمراجعة"]].map(([n,l])=>`<div class="gl kpi"><b>${n}</b><span>${l}</span></div>`).join("");
+function renderReq(){
  const cols=tab==="registrations"?[["name","الاسم"],["contact","التواصل"],["level","المستوى"],["event_id","النشاط"],["created_at","التاريخ"],["status","الحالة"]]:[["name","الاسم"],["contact","التواصل"],["level","المستوى"],["interests","الاهتمامات"],["motivation","الدافع"],["created_at","التاريخ"],["status","الحالة"]];
  $("th").innerHTML="<tr>"+cols.map(c=>`<th>${c[1]}</th>`).join("")+"<th></th></tr>";
  const list=rows();$("empty").classList.toggle("hide",list.length>0);
- $("tb").innerHTML=list.map(x=>"<tr>"+cols.map(([k,l])=>{
-  let v=x[k];if(k==="created_at")return `<td class="n" data-l="${l}">${esc(fmt(v))}</td>`;
-  if(k==="event_id")v=EV[v]||v;if(k==="interests")v=(v||[]).join("، ");
+ $("tb").innerHTML=list.map(x=>"<tr>"+cols.map(([k,l])=>{let v=x[k];
+  if(k==="created_at")return `<td class="n" data-l="${l}">${esc(fmt(v))}</td>`;
+  if(k==="event_id")v=evNames[v]||v;if(k==="interests")v=(v||[]).join("، ");
   if(k==="status")return `<td data-l="${l}"><select class="st" data-id="${esc(x.id)}">${Object.entries(ST[tab]).map(([s,t])=>`<option value="${s}"${s===v?" selected":""}>${t}</option>`).join("")}</select></td>`;
-  return `<td data-l="${l}">${esc(v)}</td>`}).join("")+`<td><button class="btn gh sm" data-del="${esc(x.id)}">حذف</button></td></tr>`).join("")}
-
-document.querySelector(".tabs").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(!b)return;tab=b.dataset.t;document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("on",x===b));filters();render()});
-["q","fev","fst"].forEach(id=>$(id).addEventListener("input",render));
-$("rf").addEventListener("click",load);
+  return `<td data-l="${l}">${esc(v)}</td>`}).join("")+`<td><button class="btn gh sm del" data-rdel="${esc(x.id)}">حذف</button></td></tr>`).join("")}
+["q","fev","fst"].forEach(id=>$(id).addEventListener("input",renderReq));
+$("rf").addEventListener("click",async()=>{await load();kpis();filters();renderReq()});
 $("tb").addEventListener("change",async e=>{const s=e.target.closest(".st");if(!s)return;const {error}=await sb.from(tab).update({status:s.value}).eq("id",s.dataset.id);
- if(error){$("amsg").textContent="تعذّر تحديث الحالة.";return}const it=data[tab].find(x=>x.id===s.dataset.id);if(it)it.status=s.value;$("amsg").textContent="تم تحديث الحالة.";render()});
+ if(error){say("تعذّر تحديث الحالة.");return}const it=data[tab].find(x=>x.id===s.dataset.id);if(it)it.status=s.value;say("تم تحديث الحالة.");kpis()});
 let pend=null;
-$("tb").addEventListener("click",async e=>{const b=e.target.closest("[data-del]");if(!b)return;
- if(pend!==b.dataset.del){pend=b.dataset.del;b.textContent="تأكيد الحذف؟";return}
- const {error}=await sb.from(tab).delete().eq("id",pend);pend=null;
- if(error){$("amsg").textContent="تعذّر الحذف.";return}data[tab]=data[tab].filter(x=>x.id!==b.dataset.del);$("amsg").textContent="تم الحذف.";render()});
+$("tb").addEventListener("click",async e=>{const b=e.target.closest("[data-rdel]");if(!b)return;
+ if(pend!==b.dataset.rdel){pend=b.dataset.rdel;b.textContent="تأكيد الحذف؟";return}
+ const id=pend;pend=null;const {error}=await sb.from(tab).delete().eq("id",id);
+ if(error){say("تعذّر الحذف.");return}data[tab]=data[tab].filter(x=>x.id!==id);say("تم الحذف.");kpis();renderReq()});
 $("csv").addEventListener("click",()=>{const list=rows();if(!list.length)return;const keys=Object.keys(list[0]);
  const q=v=>'"'+String(Array.isArray(v)?v.join(" | "):v??"").replace(/"/g,'""')+'"';
- const csv="﻿"+keys.join(",")+"\n"+list.map(r=>keys.map(k=>q(r[k])).join(",")).join("\n");
+ const csv="\ufeff"+keys.join(",")+"\n"+list.map(r=>keys.map(k=>q(r[k])).join(",")).join("\n");
  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));a.download=`risen-${tab}-${new Date().toLocaleDateString("en-CA")}.csv`;a.click()});
+
+/* ================= Content management ================= */
+// field types: text, textarea, lines, date, time, number, check, image, images, select, modules
+const SPEC={
+ events:{title:"الأنشطة",one:"نشاط",hint:"الأنشطة القادمة تظهر في الأجندة، وأقربها نشاط يحتوي على مقاعد يظهر في الواجهة مع العدّاد.",order:["starts_at",false],
+  fields:[["title","عنوان النشاط","text",{req:1}],["type","نوع النشاط","select",{opts:["يوم دراسي","ورشة تطبيقية","أبواب مفتوحة","ملتقى","مسابقة","حملة تحسيسية","نشاط"]}],["description","وصف قصير","textarea"],
+   ["_date","التاريخ","date",{req:1}],["_time","ساعة البداية","time",{req:1}],["end_time","ساعة النهاية (اختياري)","time"],["place","المكان","text"],["seats","عدد المقاعد","number",{hint:"اكتب 0 إذا كان الدخول حراً بدون تسجيل."}],
+   ["modules","برنامج النشاط (اختياري)","modules",{hint:"سطر لكل محور بهذا الشكل: المحور 1 | الذكاء الاصطناعي في التدريب"}],["published","منشور على الموقع","check"]],
+  card:x=>({th:null,thTxt:new Date(x.starts_at).toLocaleDateString("ar-DZ",{day:"numeric",month:"short",timeZone:"Africa/Algiers"}),t:x.title,s:`${x.type} · ${fmt(x.starts_at)}${x.seats?" · "+x.seats+" مقعداً":""}`})},
+ achievements:{title:"الإنجازات",one:"إنجاز",hint:"كل إنجاز يظهر في الخط الزمني مع صوره، والصور تُضاف تلقائياً إلى عارض الصور.",order:["happened_on",false],
+  fields:[["title","عنوان الإنجاز","text",{req:1}],["when_label","التاريخ كما يظهر","text",{req:1,ph:"مثال: ديسمبر 2026"}],["happened_on","تاريخ الترتيب","date",{req:1,hint:"يُستعمل لترتيب الإنجازات من الأحدث."}],
+   ["items","تفاصيل الإنجاز","lines",{hint:"سطر لكل نقطة."}],["photos","صور الإنجاز","images",{max:12}],["published","منشور على الموقع","check"]],
+  card:x=>({th:(x.photos||[])[0],t:x.title,s:`${x.when_label} · ${(x.photos||[]).length} صور`})},
+ gallery:{title:"الصور",one:"صورة",hint:"معرض «لحظات صنعناها معاً». يمكنك رفع عدة صور دفعة واحدة.",order:["sort",true],multi:true,
+  fields:[["src","الصورة","image",{req:1,size:1600}],["caption","تعليق الصورة","text"],["tag","النشاط أو التاريخ","text",{ph:"مثال: الملتقى الوطني — ديسمبر 2026"}],["sort","الترتيب","number",{hint:"الرقم الأصغر يظهر أولاً."}],["published","منشورة على الموقع","check"]],
+  card:x=>({th:x.src,t:x.caption||"بدون تعليق",s:x.tag||""})},
+ videos:{title:"الفيديو",one:"فيديو",hint:"الصق رابط فيديو من فيسبوك أو يوتيوب. لا ترفع ملفات فيديو، فهي ثقيلة على الموقع.",order:["sort",true],
+  fields:[["title","عنوان الفيديو","text",{req:1}],["url","رابط الفيديو","text",{req:1,ph:"https://www.facebook.com/... أو https://youtu.be/...",dir:"ltr"}],["description","وصف قصير","textarea"],
+   ["cover","صورة الغلاف (اختياري)","image",{size:1000,hint:"لفيديوهات يوتيوب يُؤخذ الغلاف تلقائياً."}],["sort","الترتيب","number"],["published","منشور على الموقع","check"]],
+  card:x=>({th:x.cover,thTxt:"▶",t:x.title,s:/youtu/.test(x.url)?"يوتيوب":/facebook|fb\.watch/.test(x.url)?"فيسبوك":"رابط"})},
+ team:{title:"الفريق",one:"عضو",hint:"صورة واسم فقط لكل عضو. الصور تُقص مربعة تلقائياً.",order:["sort",true],square:true,
+  fields:[["name","الاسم واللقب","text",{req:1}],["photo","الصورة","image",{size:600,square:true}],["sort","الترتيب","number"],["published","يظهر على الموقع","check"]],
+  card:x=>({th:x.photo,thTxt:String(x.name||"").trim()[0],t:x.name,s:""})}
+};
+async function loadContent(t){const [k,a]=SPEC[t].order;const {data:d,error}=await sb.from(t).select("*").order(k,{ascending:a});
+ if(error){say("تعذّر تحميل المحتوى.");return}content[t]=d;if(t==="events")d.forEach(e=>evNames[e.slug]=e.title)}
+
+function renderCms(){const S=SPEC[tab],list=content[tab]||[];
+ $("ctitle").textContent=S.title;$("chint").textContent=S.hint;$("cadd").textContent=S.multi?"+ رفع صور":"+ إضافة "+S.one;
+ $("cempty").classList.toggle("hide",list.length>0);
+ $("cards").innerHTML=list.map(x=>{const c=S.card(x);return `<div class="gl ci ${S.square?"sq":""}">
+  <div class="th">${imgOk(c.th)?`<img src="${esc(c.th)}" alt="" loading="lazy">`:esc(c.thTxt||"")}</div>
+  <div><b>${esc(c.t)}</b>${c.s?`<small>${esc(c.s)}</small>`:""}${x.published?"":` <span class="badge">مخفي</span>`}</div>
+  <div class="act"><button class="btn gh sm" data-edit="${esc(x.id)}">تعديل</button><button class="btn gh sm" data-tog="${esc(x.id)}">${x.published?"إخفاء":"نشر"}</button><button class="btn gh sm del" data-cdel="${esc(x.id)}">حذف</button></div></div>`}).join("")}
+
+function show(){const isReq=tab==="registrations"||tab==="members";
+ $("vreq").classList.toggle("hide",!isReq);$("vcms").classList.toggle("hide",isReq);
+ kpis();if(isReq){filters();renderReq()}else renderCms()}
+$("tabs").addEventListener("click",async e=>{const b=e.target.closest("[data-t]");if(!b)return;tab=b.dataset.t;
+ document.querySelectorAll("#tabs button").forEach(x=>x.classList.toggle("on",x===b));
+ if(SPEC[tab]&&!content[tab]){$("cards").innerHTML='<p class="empty">جارٍ التحميل…</p>';$("vcms").classList.remove("hide");$("vreq").classList.add("hide");await loadContent(tab)}
+ show()});
+
+/* ---------- Images: resize in the browser, upload to storage ---------- */
+async function resize(file,max,square){
+ const url=URL.createObjectURL(file);const img=new Image();img.src=url;await img.decode();
+ let sw=img.naturalWidth,sh=img.naturalHeight,sx=0,sy=0;
+ if(square){const s=Math.min(sw,sh);sx=(sw-s)/2;sy=sh>sw?0:(sh-s)/2;sw=sh=s}
+ const k=Math.min(1,max/Math.max(sw,sh));const c=document.createElement("canvas");c.width=Math.round(sw*k);c.height=Math.round(sh*k);
+ c.getContext("2d").drawImage(img,sx,sy,sw,sh,0,0,c.width,c.height);URL.revokeObjectURL(url);
+ return await new Promise(r=>c.toBlob(r,"image/jpeg",.84))}
+async function upload(file,folder,max,square){
+ if(!/^image\/(jpeg|png|webp|heic|heif)$/.test(file.type)&&!/\.(jpe?g|png|webp|heic)$/i.test(file.name))throw new Error("type");
+ const blob=await resize(file,max,square);
+ const path=`${folder}/${new Date().toISOString().slice(0,10)}-${crypto.randomUUID().slice(0,8)}.jpg`;
+ const {error}=await sb.storage.from("media").upload(path,blob,{contentType:"image/jpeg",cacheControl:"31536000"});
+ if(error)throw error;return sb.storage.from("media").getPublicUrl(path).data.publicUrl}
+const storagePath=u=>{const m=String(u||"").match(/\/storage\/v1\/object\/public\/media\/(.+)$/);return m?decodeURIComponent(m[1]):null};
+async function removeFiles(urls){const p=urls.map(storagePath).filter(Boolean);if(p.length)await sb.storage.from("media").remove(p)}
+
+/* ---------- Editor ---------- */
+const dlg=$("ed");let editing=null,imgState={};
+const algDate=ts=>{const d=new Date(ts);const p=new Intl.DateTimeFormat("en-CA",{timeZone:"Africa/Algiers",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(d);const g=t=>p.find(x=>x.type===t).value;return [`${g("year")}-${g("month")}-${g("day")}`,`${g("hour")==="24"?"00":g("hour")}:${g("minute")}`]};
+function field([k,label,type,o={}],x){
+ const v=x?x[k]:undefined,id="f-"+k,hint=o.hint?`<span class="hint">${esc(o.hint)}</span>`:"",req=o.req?" required":"",ph=o.ph?` placeholder="${esc(o.ph)}"`:"",dir=o.dir?` dir="${o.dir}"`:"";
+ if(type==="text")return `<label>${label}<input id="${id}" value="${esc(v??"")}"${req}${ph}${dir} maxlength="200">${hint}</label>`;
+ if(type==="textarea")return `<label>${label}<textarea id="${id}" maxlength="2000"${ph}>${esc(v??"")}</textarea>${hint}</label>`;
+ if(type==="lines")return `<label>${label}<textarea id="${id}">${esc((v||[]).join("\n"))}</textarea>${hint}</label>`;
+ if(type==="modules")return `<label>${label}<textarea id="${id}">${esc((v||[]).map(m=>m.join(" | ")).join("\n"))}</textarea>${hint}</label>`;
+ if(type==="date")return `<label>${label}<input type="date" id="${id}" value="${esc(v??"")}"${req}>${hint}</label>`;
+ if(type==="time")return `<label>${label}<input type="time" id="${id}" value="${esc(v??"")}"${req}>${hint}</label>`;
+ if(type==="number")return `<label>${label}<input type="number" inputmode="numeric" id="${id}" value="${esc(v??0)}" min="0">${hint}</label>`;
+ if(type==="check")return `<label class="chk"><input type="checkbox" id="${id}"${v===false?"":" checked"}>${label}</label>`;
+ if(type==="select"){const opts=[...new Set([...(o.opts||[]),...(v?[v]:[])])];return `<label>${label}<select id="${id}">${opts.map(s=>`<option${s===v?" selected":""}>${esc(s)}</option>`).join("")}</select></label>`}
+ if(type==="image"||type==="images"){const many=type==="images"||(SPEC[tab].multi&&!editing);imgState[k]={keep:type==="images"?[...(v||[])]:(v?[v]:[]),files:[],many,o,removed:[]};
+  return `<div><div style="font-weight:500;margin-bottom:6px">${label}</div><div class="pics" id="pics-${k}"></div>
+  <label class="drop" style="margin-top:8px"><input type="file" accept="image/*" data-img="${k}"${many?" multiple":""}>${many?"اضغط لاختيار صورة أو عدة صور":"اضغط لاختيار صورة"}<span class="hint">تُصغَّر الصور تلقائياً قبل الرفع</span></label>${hint}</div>`}
+ return ""}
+function drawPics(k){const s=imgState[k];const el=$("pics-"+k);if(!el)return;
+ el.innerHTML=[...s.keep.map((u,i)=>imgOk(u)?`<div class="pic"><img src="${esc(u)}" alt=""><button type="button" data-rmk="${k}:${i}" aria-label="إزالة">×</button></div>`:""),
+  ...s.files.map((f,i)=>`<div class="pic"><img src="${esc(f.prev)}" alt=""><button type="button" data-rmf="${k}:${i}" aria-label="إزالة">×</button></div>`)].join("")}
+function openEditor(x){editing=x||null;imgState={};const S=SPEC[tab];
+ const v=x?{...x}:{published:true,sort:(content[tab]||[]).length+1};
+ if(tab==="events"&&x){[v._date,v._time]=algDate(x.starts_at)}
+ $("etitle").textContent=(x?"تعديل ":"إضافة ")+S.one;
+ $("ef").innerHTML=S.fields.map(f=>field(f,v)).join("")+`<div class="foot"><button class="btn" type="submit" id="esave">حفظ</button><button class="btn gh" type="button" id="ecancel">إلغاء</button></div><div class="msg" id="emsg" role="status"></div>`;
+ Object.keys(imgState).forEach(drawPics);
+ $("ecancel").onclick=()=>dlg.close();
+ try{dlg.showModal()}catch(_){dlg.setAttribute("open","")}}
+$("ex").addEventListener("click",()=>dlg.close());
+$("ef").addEventListener("change",e=>{const inp=e.target.closest("[data-img]");if(!inp)return;const k=inp.dataset.img,s=imgState[k];
+ const fs=[...inp.files].map(f=>({f,prev:URL.createObjectURL(f)}));
+ if(s.many){const max=s.o.max||30;s.files=[...s.files,...fs].slice(0,Math.max(0,max-s.keep.length))}else{if(s.keep[0])s.removed.push(s.keep[0]);s.keep=[];s.files=fs.slice(0,1)}
+ inp.value="";drawPics(k)});
+$("ef").addEventListener("click",e=>{const a=e.target.closest("[data-rmk]"),b=e.target.closest("[data-rmf]");
+ if(a){const [k,i]=a.dataset.rmk.split(":");imgState[k].removed.push(imgState[k].keep.splice(+i,1)[0]);drawPics(k)}
+ if(b){const [k,i]=b.dataset.rmf.split(":");imgState[k].files.splice(+i,1);drawPics(k)}});
+
+$("ef").addEventListener("submit",async e=>{e.preventDefault();const S=SPEC[tab],m=$("emsg"),btn=$("esave");
+ const val=k=>{const el=$("f-"+k);return el?el.value.trim():""};
+ for(const [k,label,type,o={}] of S.fields){if(!o.req)continue;
+  if(type==="image"){const s=imgState[k];if(!s.keep.length&&!s.files.length){m.textContent="الرجاء اختيار "+label+".";return}}
+  else if(!val(k)){m.textContent="الرجاء ملء: "+label;return}}
+ if(tab==="videos"&&!/^https:\/\//.test(val("url"))){m.textContent="الرابط يجب أن يبدأ بـ https://";return}
+ btn.disabled=true;
+ try{
+  // upload new images
+  const up={};let n=0,total=Object.values(imgState).reduce((a,s)=>a+s.files.length,0);
+  for(const [k,s] of Object.entries(imgState)){up[k]=[];for(const f of s.files){n++;m.textContent=`جارٍ رفع الصور ${n}/${total}…`;up[k].push(await upload(f.f,tab,s.o.size||1600,s.o.square))}}
+  m.textContent="جارٍ الحفظ…";
+  const base={};
+  for(const [k,label,type] of S.fields){if(k.startsWith("_"))continue;const el=$("f-"+k);
+   if(type==="text"||type==="textarea"||type==="select")base[k]=el.value.trim()||null;
+   else if(type==="time"||type==="date")base[k]=el.value||null;
+   else if(type==="number")base[k]=Math.max(0,parseInt(el.value||"0",10)||0);
+   else if(type==="check")base[k]=el.checked;
+   else if(type==="lines")base[k]=el.value.split("\n").map(s=>s.trim()).filter(Boolean).slice(0,20);
+   else if(type==="modules")base[k]=el.value.split("\n").map(s=>s.split("|").map(t=>t.trim())).filter(p=>p[0]).map(p=>[p[0],p.slice(1).join(" | ")||""]).slice(0,12);
+   else if(type==="images")base[k]=[...imgState[k].keep,...up[k]].slice(0,12);
+   else if(type==="image")base[k]=imgState[k].keep[0]||up[k][0]||null}
+  if(tab==="events"){base.starts_at=`${val("_date")}T${val("_time")}:00+01:00`;if(!editing)base.slug="ev-"+crypto.randomUUID().slice(0,8)}
+  let error;
+  if(!editing&&S.multi&&up.src&&up.src.length>1){
+   const rows=up.src.map((u,i)=>({...base,src:u,sort:(base.sort||0)+i}));({error}=await sb.from(tab).insert(rows))}
+  else if(editing)({error}=await sb.from(tab).update(base).eq("id",editing.id));
+  else ({error}=await sb.from(tab).insert(base));
+  if(error)throw error;
+  const gone=Object.values(imgState).flatMap(s=>s.removed);if(gone.length)await removeFiles(gone);
+  await loadContent(tab);renderCms();dlg.close();say("تم الحفظ، وسيظهر التعديل في الموقع فوراً.");
+ }catch(err){console.error(err);m.textContent=err&&err.message==="type"?"نوع الملف غير مدعوم. استعمل صور JPG أو PNG.":"تعذّر الحفظ: "+(err&&err.message||"خطأ غير معروف")}
+ finally{btn.disabled=false}});
+
+$("cadd").addEventListener("click",()=>openEditor(null));
+let cpend=null;
+$("cards").addEventListener("click",async e=>{const ed=e.target.closest("[data-edit]"),tg=e.target.closest("[data-tog]"),dl=e.target.closest("[data-cdel]");
+ const list=content[tab]||[];
+ if(ed)openEditor(list.find(x=>x.id===ed.dataset.edit));
+ if(tg){const x=list.find(y=>y.id===tg.dataset.tog);const {error}=await sb.from(tab).update({published:!x.published}).eq("id",x.id);
+  if(error){say("تعذّر التحديث.");return}x.published=!x.published;renderCms();say(x.published?"أصبح منشوراً على الموقع.":"أصبح مخفياً عن الموقع.")}
+ if(dl){if(cpend!==dl.dataset.cdel){cpend=dl.dataset.cdel;dl.textContent="تأكيد الحذف؟";return}
+  const x=list.find(y=>y.id===cpend);cpend=null;const {error}=await sb.from(tab).delete().eq("id",x.id);
+  if(error){say("تعذّر الحذف.");return}
+  await removeFiles([x.src,x.photo,x.cover,...(x.photos||[])].filter(Boolean));
+  content[tab]=list.filter(y=>y.id!==x.id);renderCms();say("تم الحذف.")}});
+
 if(sb)enter();
 }
 </script>
